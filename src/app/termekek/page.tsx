@@ -1,50 +1,18 @@
 import type { Metadata } from "next";
-import { ProductCard, type Product } from "@/components/products/ProductCard";
+import { ProductCard } from "@/components/products/ProductCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageShell } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/Heading";
-import { absoluteUrl, createPageJsonLd, createPageMetadata, ogImages } from "@/lib/seo";
+import { pages } from "@/content/pages";
+import { products } from "@/content/products";
+import { absoluteUrl, createPageJsonLd, createPageMetadata, ogImages, siteName } from "@/lib/seo";
 
-const description =
-  "Fagymentes kerti csap és kézi szivattyú a Hajdú Közmű Kft. kínálatából. Ha a hajdu.hu vagy fagymenteskerticsap.hu kulcsszóra keres, itt részletes termékinformációt és ajánlatkérési lehetőséget talál.";
-
-const products: readonly Product[] = [
-  {
-    id: "fagymentes-kerti-csap",
-    title: "Fagymentes kerti csap",
-    kicker: "Kiemelt termék",
-    description:
-      "Erőteljes öntöttvas csaptest, sárgaréz vízkifolyóval és rozsdaálló csapszárral. Megbízható kültéri vízvételi megoldás, amely ellenáll a téli fagyoknak is.",
-    image: "/termekek/FagymentesKertiCsapTermekNoBg.webp",
-    alt: "Fagymentes kerti csap termékfotó kültéri vízvételi ponthoz",
-    emailSubject: "Érdeklődés: Fagymentes kerti csap",
-    features: [
-      "Télálló, kültéri használatra tervezett konstrukció",
-      "Erős öntöttvas csaptest és rozsdaálló alkatrészek",
-      "Kertes házakhoz, udvarokhoz és üzemi környezethez is alkalmas",
-    ],
-  },
-  {
-    id: "kezi-szivattyu",
-    title: "Manuális kézi szivattyú",
-    kicker: "Vízvételi megoldás áram nélkül",
-    description:
-      "Erős öntöttvas testtel és rozsdaálló csapszárral rendelkező kézi szivattyú. Jó választás olyan helyekre, ahol nincs elektromos áram, de fontos a biztos vízvétel.",
-    image: "/termekek/FagymentesKertiKutTermekNoBg.webp",
-    alt: "Manuális kézi szivattyú termékfotó kültéri vízvételhez",
-    emailSubject: "Érdeklődés: Manuális kézi szivattyú",
-    features: [
-      "Stabil, hosszú élettartamú öntöttvas kivitel",
-      "Áramfüggetlen használat, egyszerű karbantartás",
-      "Kerti, udvari vagy ipari segéd-vízvételi pontokhoz is használható",
-    ],
-  },
-];
+const { title, description, path } = pages.products;
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Fagymentes kerti csap és vízellátási termékek",
+  title,
   description,
-  path: "/termekek",
+  path,
   ogImage: ogImages.products,
   keywords: [
     "fagymentes kerti csap ár nélkül",
@@ -55,29 +23,34 @@ export const metadata: Metadata = createPageMetadata({
   ],
 });
 
+// Real data only: the products carry no offer, price or rating because the site publishes none.
 const jsonLd = createPageJsonLd({
   type: "CollectionPage",
-  path: "/termekek",
-  name: "Termékeink | Hajdú Közmű Kft.",
+  path,
+  name: `${title} | ${siteName}`,
   description,
   breadcrumb: "Termékek",
   nodes: [
     {
       "@type": "ItemList",
-      "@id": `${absoluteUrl("/termekek")}#products`,
+      "@id": `${absoluteUrl(path)}#products`,
       name: "Fagymentes kerti csap és vízellátási termékek",
+      numberOfItems: products.length,
       itemListElement: products.map((product, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "Product",
-          name: product.title,
-          description: product.description,
-          image: absoluteUrl(product.image),
-          url: absoluteUrl(`/termekek#${product.id}`),
-        },
+        item: { "@id": `${absoluteUrl(path)}#${product.id}` },
       })),
     },
+    ...products.map((product) => ({
+      "@type": "Product",
+      "@id": `${absoluteUrl(path)}#${product.id}`,
+      name: product.title,
+      description: product.description,
+      image: absoluteUrl(product.image),
+      url: `${absoluteUrl(path)}#${product.id}`,
+      inLanguage: "hu-HU",
+    })),
   ],
 });
 

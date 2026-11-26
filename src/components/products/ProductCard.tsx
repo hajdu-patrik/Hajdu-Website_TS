@@ -1,17 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import type { Product } from "@/content/products";
 import { quoteEmail } from "@/content/site";
-
-export type Product = Readonly<{
-  id: string;
-  title: string;
-  kicker: string;
-  description: string;
-  image: string;
-  alt: string;
-  emailSubject: string;
-  features: readonly string[];
-}>;
 
 type ProductCardProps = Readonly<{
   product: Product;

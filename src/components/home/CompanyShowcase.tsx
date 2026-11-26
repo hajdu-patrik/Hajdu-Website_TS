@@ -1,7 +1,6 @@
 import { MarqueeTrack } from "@/components/home/MarqueeTrack";
 import { Container } from "@/components/ui/Container";
-
-export type CompanyLink = Readonly<{ name: string; url: string }>;
+import type { CompanyLink } from "@/content/home";
 
 type CompanyShowcaseProps = Readonly<{
   id: string;

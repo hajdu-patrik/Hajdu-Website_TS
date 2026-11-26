@@ -56,6 +56,12 @@ export default function config(phase: string): NextConfig {
           ],
         },
         {
+          // Crawler-facing files change with a deployment, not per request: an hour of browser caching,
+          // then a day of stale-while-revalidate. They are not content-hashed, so never immutable.
+          source: "/:file(robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|manifest\\.webmanifest)",
+          headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+        },
+        {
           // Files in public/ have no content hash, so a replaced image needs a new file name.
           source: "/:all*(webp|avif|png|jpg|jpeg|ico|svg)",
           headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

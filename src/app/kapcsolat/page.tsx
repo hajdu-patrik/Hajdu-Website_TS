@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
 import { Clock3, Mail, MapPin, Phone, SquareArrowOutUpRight } from "lucide-react";
 import clsx from "clsx";
+import { MapEmbed } from "@/components/contact/MapEmbed";
 import { OpeningHoursList } from "@/components/OpeningHours";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
 import { ContactItem, Panel } from "@/components/ui/Card";
 import { PageShell } from "@/components/ui/Container";
 import { PageHeader, SectionHeading } from "@/components/ui/Heading";
+import { pages } from "@/content/pages";
 import { company, managers } from "@/content/site";
-import { createPageJsonLd, createPageMetadata } from "@/lib/seo";
+import { createPageJsonLd, createPageMetadata, organizationId, siteName } from "@/lib/seo";
 
-const description =
-  "Lépjen kapcsolatba a Hajdú Közmű Kft. csapatával. Telephely, ügyvezetői elérhetőségek, nyitvatartás és Google térkép egy helyen.";
+const { title, description, path } = pages.contact;
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Kapcsolat és elérhetőségek",
+  title,
   description,
-  path: "/kapcsolat",
+  path,
   keywords: ["Hajdú Közmű Kft kapcsolat", "Hajdu kozmu kapcsolat", "Csikós utca 13-15", "közműépítés elérhetőség"],
 });
 
@@ -29,10 +30,11 @@ export default function KapcsolatPage() {
       <JsonLd
         data={createPageJsonLd({
           type: "ContactPage",
-          path: "/kapcsolat",
-          name: "Kapcsolat | Hajdú Közmű Kft.",
+          path,
+          name: `${title} | ${siteName}`,
           description,
           breadcrumb: "Kapcsolat",
+          page: { mainEntity: { "@id": organizationId } },
         })}
       />
       <PageHeader title="Kapcsolat" description="Elérhetőségeink, nyitvatartás és telephelyünk térképpel." />
@@ -40,17 +42,19 @@ export default function KapcsolatPage() {
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-3">
         <Panel aria-labelledby="main-contacts-title">
           <SectionHeading id="main-contacts-title" size="sm" title="Fő elérhetőségek" />
-          <ul className="mt-6 space-y-4">
-            <li>
-              <ContactItem icon={Mail} label="E-mail" value={company.email} href={`mailto:${company.email}`} />
-            </li>
-            <li>
-              <ContactItem icon={Phone} label="Telefon" value={company.phone.display} href={company.phone.href} />
-            </li>
-            <li>
-              <ContactItem icon={MapPin} label="Telephely" value={company.address.full} />
-            </li>
-          </ul>
+          <address className="mt-6 not-italic">
+            <ul className="space-y-4">
+              <li>
+                <ContactItem icon={Mail} label="E-mail" value={company.email} href={`mailto:${company.email}`} />
+              </li>
+              <li>
+                <ContactItem icon={Phone} label="Telefon" value={company.phone.display} href={company.phone.href} />
+              </li>
+              <li>
+                <ContactItem icon={MapPin} label="Telephely" value={company.address.full} />
+              </li>
+            </ul>
+          </address>
 
           <div className="mt-8 rounded-2xl border border-line bg-white/85 p-5 shadow-sm">
             <h3 className="label-caps flex items-center gap-2">
@@ -70,12 +74,10 @@ export default function KapcsolatPage() {
             </Button>
           </div>
           <div className="overflow-hidden rounded-2xl border border-line bg-slate-100 shadow-sm">
-            <iframe
+            <MapEmbed
               title={`${company.name} térkép`}
               src={company.mapEmbedUrl}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="block h-80 w-full sm:h-100 lg:h-125"
+              className="h-80 w-full sm:h-100 lg:h-125"
             />
           </div>
         </Panel>
@@ -93,14 +95,14 @@ export default function KapcsolatPage() {
               )}
             >
               <h3 className="text-lg font-black text-ink">{manager.name}</h3>
-              <div className="mt-3 flex flex-col items-start gap-1">
+              <address className="mt-3 flex flex-col items-start gap-1 not-italic">
                 <a href={`mailto:${manager.email}`} className={contactLink}>
                   {manager.email}
                 </a>
                 <a href={manager.phone.href} className={contactLink}>
                   {manager.phone.display}
                 </a>
-              </div>
+              </address>
             </li>
           ))}
         </ul>

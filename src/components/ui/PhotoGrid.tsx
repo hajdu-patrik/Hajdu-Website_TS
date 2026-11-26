@@ -1,7 +1,6 @@
 import Image from "next/image";
 import clsx from "clsx";
-
-export type Photo = Readonly<{ src: string; alt: string }>;
+import type { Photo } from "@/content/media";
 
 const layouts = {
   /** Landscape tiles in a 1/2/3 column grid. */

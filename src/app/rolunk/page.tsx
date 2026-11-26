@@ -1,88 +1,24 @@
 import type { Metadata } from "next";
-import {
-  CloudRain,
-  Construction,
-  Droplets,
-  Factory,
-  Flame,
-  Gauge,
-  House,
-  Mountain,
-  Plane,
-  PlugZap,
-  Route,
-  Shield,
-  ShieldCheck,
-  TowerControl,
-  Warehouse,
-  Waves,
-  Workflow,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FeatureCard, Panel } from "@/components/ui/Card";
 import { PageShell } from "@/components/ui/Container";
 import { PageHeader, SectionHeading } from "@/components/ui/Heading";
-import { PhotoGrid, type Photo } from "@/components/ui/PhotoGrid";
+import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { accentAt } from "@/components/ui/accents";
-import { createPageJsonLd, createPageMetadata, ogImages } from "@/lib/seo";
+import { activities, type Activity } from "@/content/activities";
+import { aboutPhotos, type Photo } from "@/content/media";
+import { pages } from "@/content/pages";
+import { createPageJsonLd, createPageMetadata, ogImages, organizationId, siteName } from "@/lib/seo";
 
-const description =
-  "Ismerje meg a Hajdú Közmű Kft. történetét, közműépítési és csatornázási referenciáit. A Hajdu és Hajdú néven ismert cég Budapest ivóvízellátási és mélyépítési projektjeiben szerzett több évtizedes tapasztalatot.";
-
-type Activity = Readonly<{ text: string; icon: LucideIcon }>;
-
-const activities: readonly Activity[] = [
-  { text: "Ivóvíz- és tűzi vezetékek tervezése, kivitelezése, fenntartása.", icon: Droplets },
-  { text: "Tűzi vízvezetékek tervezése, kivitelezése, fenntartása.", icon: Flame },
-  {
-    text: "Szennyvízcsatorna hálózatok tervezése (gravitációs, nyomott), kivitelezése, fenntartása.",
-    icon: Waves,
-  },
-  { text: "Vizes árkok, vízmosások, patakmedrek rendezése, átépítése, fenntartása.", icon: Mountain },
-  { text: "Gabion és Reno rendszerek kiépítése (gátak, támfalak).", icon: Shield },
-  { text: "Nyomásfokozó gépházak rekonstrukciója, építése.", icon: Gauge },
-  { text: "Víztározó medencék rekonstrukciója, építése.", icon: Warehouse },
-  { text: "Víztornyok rekonstrukciója, építése.", icon: TowerControl },
-  { text: "Szennyvízátemelő gépházak rekonstrukciója, építése.", icon: Factory },
-  { text: "Szennyvíztelepek rekonstrukciója, építése.", icon: Construction },
-  {
-    text: "Víz- és szennyvízátemelők, valamint hálózatok karbantartása, javítása, üzemeltetése.",
-    icon: Wrench,
-  },
-  { text: "Aszfalt- és térburkolatú utak építése.", icon: Route },
-  { text: "Hidakon végzett csővezeték-rekonstrukciós munkák.", icon: Workflow },
-  { text: "Hidak, felüljárók felújítása, építése.", icon: Construction },
-  { text: "Tűzvédelmi szerelvények felülvizsgálata, dokumentálása.", icon: ShieldCheck },
-  { text: "Lakás- és locsolási célú mellékvízmérő szerelések.", icon: House },
-  { text: "Regisztrált szerelőként víz- és csatornabekötés kivitelezése.", icon: PlugZap },
-  {
-    text: "Csapadékcsatorna hálózatok tervezése (nyílt és zárt rendszerű kialakításban), kivitelezése, fenntartása.",
-    icon: CloudRain,
-  },
-  {
-    text: "Stratégiailag fontos létesítmények területén végzett munkák (erőművek, nemzetközi repülőtér, gyógyszeripar, információs hivatal).",
-    icon: Plane,
-  },
-];
-
-const galleryPhotos: readonly Photo[] = [
-  "Közműépítési helyszín előkészítése és földmunka",
-  "Csatornázási kivitelezési munkafázis közelről",
-  "Ivóvízellátási rendszerhez kapcsolódó szerelési munka",
-  "Munkagép és kivitelezői csapat terepi környezetben",
-  "Helyreállítási és mélyépítési feladat a projekt végén",
-  "Referencia munkaterület a Hajdú Közmű Kft. kivitelezésében",
-].map((alt, index) => ({ src: `/rolunk/FotovalogatasMunkainkrol${index + 1}.webp`, alt }));
+const about = pages.about;
 
 const galleryDescription =
   "Referenciaképeink a Hajdú Közmű Kft. mindennapi munkáját mutatják be a közműépítés, csatornázás, vízellátás és helyreállítás területeiről.";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Rólunk és referenciáink",
-  description,
-  path: "/rolunk",
+  title: about.title,
+  description: about.description,
+  path: about.path,
   ogImage: ogImages.about,
   keywords: ["Hajdú Közmű Kft rólunk", "Hajdu közmű referencia", "közműépítés referencia", "csatornázás referenciák"],
 });
@@ -112,10 +48,11 @@ export default function RolunkPage() {
       <JsonLd
         data={createPageJsonLd({
           type: "AboutPage",
-          path: "/rolunk",
-          name: "Rólunk | Hajdú Közmű Kft.",
-          description,
+          path: about.path,
+          name: `${about.title} | ${siteName}`,
+          description: about.description,
           breadcrumb: "Rólunk",
+          page: { mainEntity: { "@id": organizationId } },
         })}
       />
       <PageHeader
@@ -132,7 +69,7 @@ export default function RolunkPage() {
         />
         <ActivityGrid items={activities.slice(0, 9)} />
 
-        <GalleryPanel id="gallery-title" title="Fotóválogatás munkáinkról" photos={galleryPhotos.slice(0, 3)} />
+        <GalleryPanel id="gallery-title" title="Fotóválogatás munkáinkról" photos={aboutPhotos.slice(0, 3)} />
 
         <div className="mt-10 sm:mt-12">
           <h3 className="mb-6 text-lg font-black tracking-widest text-ink-subtle uppercase sm:text-xl">
@@ -141,7 +78,7 @@ export default function RolunkPage() {
           <ActivityGrid items={activities.slice(9)} />
         </div>
 
-        <GalleryPanel id="more-gallery-title" title="További referenciaképek" photos={galleryPhotos.slice(3)} />
+        <GalleryPanel id="more-gallery-title" title="További referenciaképek" photos={aboutPhotos.slice(3)} />
       </section>
     </PageShell>
   );

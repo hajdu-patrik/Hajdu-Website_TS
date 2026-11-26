@@ -25,7 +25,14 @@ export function OpeningHoursList({ variant = "full", className }: OpeningHoursLi
           >
             <dt>{compact ? `${entry.shortLabel}:` : entry.label}</dt>
             <dd className={clsx("whitespace-nowrap", closed ? "text-brand" : "text-ink", (closed || !compact) && "font-bold")}>
-              {entry.hours}
+              {entry.opens && entry.closes ? (
+                <>
+                  <time dateTime={entry.opens}>{entry.opens}</time> -{" "}
+                  <time dateTime={entry.closes}>{entry.closes}</time>
+                </>
+              ) : (
+                entry.hours
+              )}
             </dd>
           </div>
         );

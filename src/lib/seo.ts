@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { company, openingHours, siteUrl, yearsOfExperience } from "@/content/site";
+import { homeTitle, pages } from "@/content/pages";
+import { company, managers, openingHours, siteUrl, yearsOfExperience } from "@/content/site";
+
+export { homeTitle };
 
 export const siteName = company.name;
 
-export const homeTitle = `${siteName} | Fagymentes kerti csap, közműépítés és csatornázás`;
-
-const companyDescription =
-  `Hajdú Közmű Kft. közműépítés, ivóvízellátás, csatornázás, mélyépítés és fagymentes kerti csap megoldások Budapesten és környékén, több mint ${yearsOfExperience} év szakmai tapasztalattal.`;
+export const companyDescription = `Hajdú Közmű Kft.: közműépítés, ivóvízellátás, csatornázás, mélyépítés és fagymentes kerti csap Budapesten és környékén, több mint ${yearsOfExperience} év tapasztalattal.`;
 
 const brandVariants = ["Hajdu", "Hajdú", "Hajdu Közmű Kft.", "Hajdu Közmu Kft.", "Hajdu Kozmu Kft."];
 
-const services = [
+export const services = [
   "közműépítés",
   "ivóvízellátás",
   "csatornázás",
@@ -48,7 +48,9 @@ export function absoluteUrl(path = "/"): string {
   return new URL(path, siteUrl).toString();
 }
 
-type OgImage = Readonly<{ path: string; alt: string }>;
+export type OgImage = Readonly<{ path: string; alt: string }>;
+
+const ogImageSize = { width: 1200, height: 630 } as const;
 
 /** Every Open Graph image is a 1200x630 JPEG under public/og/. */
 export const ogImages = {
@@ -71,7 +73,7 @@ function socialMetadata(title: string, description: string, url: string, image: 
       url,
       title,
       description,
-      images: [{ url: image.path, width: 1200, height: 630, alt: image.alt, type: "image/jpeg" }],
+      images: [{ url: image.path, ...ogImageSize, alt: image.alt, type: "image/jpeg" }],
     },
     twitter: {
       card: "summary_large_image",
@@ -143,13 +145,24 @@ export function createPageMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords: Array.from(new Set([...sharedKeywords, ...keywords])),
-    alternates: { canonical: url },
+    // The site is Hungarian only; the self-referencing hreflang pair makes the language and region explicit.
+    alternates: { canonical: url, languages: { "hu-HU": url, "x-default": url } },
     ...socialMetadata(fullTitle, description, url, ogImage),
   };
 }
 
-const organizationId = `${siteUrl}/#organization`;
+export const organizationId = `${siteUrl}/#organization`;
 const websiteId = `${siteUrl}/#website`;
+const logoId = `${siteUrl}/#logo`;
+
+const openingHoursSpecification = openingHours
+  .filter((entry) => entry.days.length > 0)
+  .map((entry) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: entry.days,
+    opens: entry.opens,
+    closes: entry.closes,
+  }));
 
 export const siteJsonLd = {
   "@context": "https://schema.org",
@@ -158,11 +171,13 @@ export const siteJsonLd = {
       "@type": "GeneralContractor",
       "@id": organizationId,
       name: siteName,
+      legalName: siteName,
       alternateName: brandVariants,
       url: absoluteUrl("/"),
-      logo: { "@type": "ImageObject", url: absoluteUrl("/Logo.webp"), width: 960, height: 242 },
+      logo: { "@type": "ImageObject", "@id": logoId, url: absoluteUrl("/Logo.webp"), width: 960, height: 242 },
       image: absoluteUrl(ogImages.default.path),
       description: companyDescription,
+      slogan: "Közműépítés mesterfokon.",
       email: company.email,
       telephone: company.phone.e164,
       foundingDate: String(company.foundingYear),
@@ -179,14 +194,25 @@ export const siteJsonLd = {
         addressCountry: company.address.countryCode,
       },
       geo: { "@type": "GeoCoordinates", ...company.geo },
-      openingHoursSpecification: openingHours
-        .filter((entry) => entry.days.length > 0)
-        .map((entry) => ({
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: entry.days,
-          opens: entry.opens,
-          closes: entry.closes,
-        })),
+      hasMap: company.mapUrl,
+      openingHoursSpecification,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: company.phone.e164,
+        email: company.email,
+        areaServed: company.address.countryCode,
+        availableLanguage: "hu",
+        hoursAvailable: openingHoursSpecification,
+      },
+      employee: managers.map((manager) => ({
+        "@type": "Person",
+        name: manager.name,
+        jobTitle: "Ügyvezető",
+        email: manager.email,
+        telephone: manager.phone.href.replace("tel:", ""),
+        worksFor: { "@id": organizationId },
+      })),
       sameAs: [company.facebookUrl],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -213,6 +239,7 @@ export const siteJsonLd = {
 type PageJsonLdOptions = Readonly<{
   type?: "WebPage" | "AboutPage" | "CollectionPage" | "ContactPage" | "FAQPage";
   path: string;
+  /** Full page title, as shown in the <title> element. */
   name: string;
   description: string;
   /** The current page's crumb; "Főoldal" is always prepended. Omit on the home page. */
@@ -245,8 +272,10 @@ export function createPageJsonLd({
         name,
         description,
         inLanguage: "hu-HU",
+        dateModified: Object.values(pages).find((entry) => entry.path === path)?.updatedAt,
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
+        publisher: { "@id": organizationId },
         ...(breadcrumb ? { breadcrumb: { "@id": breadcrumbId } } : {}),
         ...page,
       },
@@ -266,4 +295,3 @@ export function createPageJsonLd({
     ],
   };
 }
-
