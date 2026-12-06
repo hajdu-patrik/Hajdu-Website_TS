@@ -7,7 +7,7 @@ import { company } from "@/content/site";
 export function ContactCta() {
   return (
     <section aria-labelledby="contact-cta-title" className="relative py-16 sm:py-32">
-      <Container className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-6">
+      <Container className="grid grid-cols-1 items-center gap-8 lg:grid-cols-3 lg:gap-10">
         <div className="space-y-6 lg:col-span-2">
           <div>
             <p className="eyebrow">Gyors elérhetőség</p>

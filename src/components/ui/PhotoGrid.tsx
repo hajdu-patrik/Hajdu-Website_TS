@@ -115,13 +115,13 @@ export function PhotoGrid({ photos, layout }: PhotoGridProps) {
                 <Expand size={16} />
               </span>
               {photo.title ? (
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-linear-to-t from-slate-950/80 via-slate-950/35 to-transparent px-4 pt-10 pb-3.5 text-white">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-linear-to-t from-slate-950/85 via-slate-950/40 to-transparent px-4 pt-10 pb-3.5 text-white">
                   {photo.category ? (
-                    <span className="text-[11px] font-bold tracking-label text-brand-cyan uppercase">
+                    <span className="text-[11px] font-bold tracking-label text-white/75 uppercase">
                       {photo.category}
                     </span>
                   ) : null}
-                  <span className="text-sm leading-snug font-bold">{photo.title}</span>
+                  <span className="text-sm leading-snug font-bold text-white">{photo.title}</span>
                 </span>
               ) : null}
             </button>
@@ -141,9 +141,9 @@ export function PhotoGrid({ photos, layout }: PhotoGridProps) {
             <div className="flex items-center justify-between gap-4 px-1">
               <div className="min-w-0">
                 {activePhoto.category ? (
-                  <p className="text-xs font-bold tracking-label text-brand-cyan uppercase">{activePhoto.category}</p>
+                  <p className="text-xs font-bold tracking-label text-slate-300 uppercase">{activePhoto.category}</p>
                 ) : null}
-                <p className="truncate text-base font-black sm:text-lg">{activePhoto.title ?? activePhoto.alt}</p>
+                <p className="truncate text-base font-black text-white sm:text-lg">{activePhoto.title ?? activePhoto.alt}</p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 <span className="font-mono text-xs text-slate-300">

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import clsx from "clsx";
 import { Pause, Play } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 
@@ -15,8 +14,8 @@ type MarqueeTrackProps = Readonly<{
 const MIN_ITEMS_PER_HALF = 14;
 
 /**
- * Decorative scrolling row of company names. The accessible list lives next to it, so the row is
- * hidden from assistive technology; it pauses on hover, on the toggle and for reduced motion.
+ * Decorative continuously scrolling row of company names. The accessible link list lives above it,
+ * so the track is hidden from assistive technology and can always be paused on hover or via button.
  */
 export function MarqueeTrack({ names, duration }: MarqueeTrackProps) {
   const [isPaused, setIsPaused] = useState(false);
@@ -25,21 +24,15 @@ export function MarqueeTrack({ names, duration }: MarqueeTrackProps) {
 
   const repeats = Math.max(1, Math.ceil(MIN_ITEMS_PER_HALF / names.length));
   const halfItems = Array.from({ length: repeats }, () => names).flat();
-  const trackStyle: CSSProperties = { animationDuration: `${duration * repeats}s` };
+  const trackStyle = { "--marquee-duration": `${duration * repeats}s` } as CSSProperties;
 
   return (
     <>
-      <div aria-hidden="true" className="group relative overflow-hidden">
+      <div aria-hidden="true" className="marquee-group relative overflow-hidden">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-linear-to-r from-white to-transparent md:w-40" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-linear-to-l from-white to-transparent md:w-40" />
 
-        <div
-          style={trackStyle}
-          className={clsx(
-            "flex w-max animate-marquee will-change-transform group-hover:animation-paused motion-reduce:animate-none",
-            isPaused && "animation-paused",
-          )}
-        >
+        <div style={trackStyle} data-paused={isPaused} className="marquee-track">
           {[0, 1].map((copyIndex) => (
             <div
               key={copyIndex}
@@ -58,7 +51,7 @@ export function MarqueeTrack({ names, duration }: MarqueeTrackProps) {
         </div>
       </div>
 
-      <Container className="mt-2 flex justify-end motion-reduce:hidden">
+      <Container className="mt-2 flex justify-end">
         <button
           type="button"
           onClick={() => setIsPaused((paused) => !paused)}

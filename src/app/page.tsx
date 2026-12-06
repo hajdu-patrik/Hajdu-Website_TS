@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/Heading";
 import { PhotoGrid } from "@/components/ui/PhotoGrid";
-import { advantages, mainClients, suppliers, trustMetrics } from "@/content/home";
+import { advantages, mainClients, suppliers } from "@/content/home";
 import { projectPhotos } from "@/content/media";
 import { pages } from "@/content/pages";
 import { createPageJsonLd, createPageMetadata, ogImages } from "@/lib/seo";
@@ -33,7 +33,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={createPageJsonLd({ path, name: title, description })} />
-      <HomeHero advantages={advantages} trustMetrics={trustMetrics} />
+      <HomeHero advantages={advantages} />
       <CompanyShowcase id="suppliers-title" title="Főbb beszállítóink" companies={suppliers} duration={30} />
 
       <div className="relative overflow-hidden bg-linear-to-br from-slate-50 via-white to-cyan-50/30">

@@ -31,7 +31,7 @@ export function CopyButton({ value, label, className }: CopyButtonProps) {
       aria-label={copied ? `${label} másolva` : `${label} másolása`}
       title={copied ? "Másolva!" : `${label} másolása`}
       className={clsx(
-        "inline-flex size-10 shrink-0 items-center justify-center rounded-xl border text-xs font-bold transition-colors duration-200 sm:size-11",
+        "inline-flex size-11 shrink-0 items-center justify-center rounded-xl border text-xs font-bold transition-colors duration-200",
         copied
           ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700"
           : "border-line bg-slate-50/80 text-ink-subtle hover:border-brand/40 hover:bg-white hover:text-brand",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock3, Mail, MapPin, Phone, SquareArrowOutUpRight } from "lucide-react";
+import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import clsx from "clsx";
 import { CopyButton } from "@/components/contact/CopyButton";
 import { MapEmbed } from "@/components/contact/MapEmbed";
@@ -7,7 +7,6 @@ import { OpeningStatusBadge } from "@/components/contact/OpeningStatusBadge";
 import { QuoteForm } from "@/components/contact/QuoteForm";
 import { OpeningHoursList } from "@/components/OpeningHours";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Button } from "@/components/ui/Button";
 import { ContactItem, Panel } from "@/components/ui/Card";
 import { PageShell } from "@/components/ui/Container";
 import { PageHeader, SectionHeading } from "@/components/ui/Heading";
@@ -110,13 +109,7 @@ export default function KapcsolatPage() {
         </Panel>
 
         <Panel aria-labelledby="map-title" className="xl:col-span-2">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 sm:mb-5">
-            <SectionHeading id="map-title" size="sm" title="Térkép és útvonal" />
-            <Button size="sm" href={company.mapUrl} target="_blank" rel="noopener noreferrer">
-              Megnyitás térképen
-              <SquareArrowOutUpRight size={13} />
-            </Button>
-          </div>
+          <SectionHeading id="map-title" size="sm" title="Térkép és útvonal" className="mb-4 sm:mb-5" />
           <div className="overflow-hidden rounded-2xl border border-line bg-slate-100 shadow-sm">
             <MapEmbed
               title={`${company.name} térkép`}

@@ -136,10 +136,10 @@ export function QuoteForm() {
     return (
       <div
         role="status"
-        className="rounded-3xl border border-teal-500/30 bg-teal-500/10 p-6 text-ink sm:p-8"
+        className="rounded-3xl border border-emerald-500/35 bg-emerald-500/10 p-6 text-ink sm:p-8"
       >
         <div className="flex items-start gap-4">
-          <CheckCircle2 size={28} className="shrink-0 text-teal-700" aria-hidden="true" />
+          <CheckCircle2 size={28} className="shrink-0 text-emerald-700" aria-hidden="true" />
           <div className="space-y-3">
             <h3 className="text-xl font-black text-ink">Köszönjük, megkaptuk megkeresését!</h3>
             <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
@@ -310,7 +310,7 @@ export function QuoteForm() {
       </label>
 
       {result.status === "error" ? (
-        <div role="alert" className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3.5 text-sm font-bold text-amber-800">
+        <div role="alert" className="rounded-2xl border border-red-500/35 bg-red-500/10 px-4 py-3.5 text-sm font-bold text-red-700">
           {result.message}
         </div>
       ) : null}

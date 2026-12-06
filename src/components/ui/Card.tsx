@@ -118,7 +118,7 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
   if (!href) {
     return (
       <div className={cardBase}>
-        <div className="flex min-w-0 flex-1 items-start gap-4">{inner}</div>
+        <div className="flex min-w-0 flex-1 items-center gap-4">{inner}</div>
         {action ? <div className="shrink-0">{action}</div> : null}
       </div>
     );
@@ -130,7 +130,7 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
         href={href}
         className={clsx(
           cardBase,
-          "group items-start gap-4 transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-white hover:shadow-md",
+          "group gap-4 transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-white hover:shadow-md",
         )}
       >
         {inner}
@@ -145,7 +145,7 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
         "transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-white hover:shadow-md",
       )}
     >
-      <a href={href} className="group flex min-w-0 flex-1 items-start gap-4">
+      <a href={href} className="group flex min-w-0 flex-1 items-center gap-4">
         {inner}
       </a>
       <div className="shrink-0">{action}</div>

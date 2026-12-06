@@ -16,18 +16,8 @@
 
   --blur-glow: 7rem;
 
-  --animate-marquee: marquee 30s linear infinite;
   --animate-float: float 12s ease-in-out infinite;
   --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes marquee {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
 
   @keyframes float {
     50% {
@@ -51,10 +41,6 @@
   --color-ink-soft: var(--color-slate-700);
   --color-ink-muted: var(--color-slate-600);
   --color-ink-subtle: var(--color-slate-500);
-}
-
-@utility animation-paused {
-  animation-play-state: paused;
 }
 
 @layer base {
@@ -139,8 +125,29 @@
   }
 }
 
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-group:hover .marquee-track,
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.marquee-track),
   ::before,
   ::after {
     animation-duration: 0.01ms !important;
