@@ -9,8 +9,8 @@ export function DesktopNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Elsődleges navigáció" className="hidden lg:block">
-      <ul className="flex items-center gap-6 xl:gap-8">
+    <nav aria-label="Elsődleges navigáció">
+      <ul className="flex items-center gap-1">
         {navItems.map((item) => {
           const isCurrent = pathname === item.href;
 
@@ -20,10 +20,8 @@ export function DesktopNav() {
                 href={item.href}
                 aria-current={isCurrent ? "page" : undefined}
                 className={clsx(
-                  "relative inline-flex min-h-11 items-center text-xs font-bold tracking-label uppercase transition-colors duration-200 hover:text-brand",
-                  isCurrent
-                    ? "text-brand after:absolute after:inset-x-0 after:bottom-2 after:h-0.5 after:rounded-full after:bg-brand"
-                    : "text-ink-muted",
+                  "inline-flex min-h-10 items-center rounded-xl px-3 text-sm font-semibold transition-colors duration-200",
+                  isCurrent ? "bg-brand/8 text-brand" : "text-ink-muted hover:bg-slate-100 hover:text-ink",
                 )}
               >
                 {item.label}

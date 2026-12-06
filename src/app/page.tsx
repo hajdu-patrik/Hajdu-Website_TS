@@ -36,17 +36,8 @@ export default function HomePage() {
       <HomeHero advantages={advantages} />
       <CompanyShowcase id="suppliers-title" title="Főbb beszállítóink" companies={suppliers} duration={48} />
 
-      <div className="relative overflow-hidden bg-linear-to-br from-slate-50 via-white to-cyan-50/30">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-10 -left-20 size-96 rounded-full bg-cyan-200/40 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 -bottom-10 size-96 rounded-full bg-blue-200/30 blur-3xl"
-        />
-
-        <section id="referenciak" aria-labelledby="projects-title" className="relative py-16 sm:py-32">
+      <div className="bg-canvas">
+        <section id="referenciak" aria-labelledby="projects-title" className="py-16 sm:py-28">
           <Container>
             <SectionHeading
               id="projects-title"

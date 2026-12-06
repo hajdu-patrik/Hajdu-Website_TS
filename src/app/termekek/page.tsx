@@ -73,10 +73,12 @@ export default function TermekekPage() {
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
           <IconBadge icon={Award} tone="solid" size="lg" />
           <div>
-            <p className="eyebrow">Kizárólagos magyarországi forgalmazás</p>
-            <h2 id="exclusive-banner-title" className="mt-1 text-xl font-black text-ink sm:text-2xl">
-              Eredeti amerikai Clayton Mark minőség, közműépítő szakmai háttérrel
-            </h2>
+            <SectionHeading
+              id="exclusive-banner-title"
+              size="sm"
+              eyebrow="Kizárólagos magyarországi forgalmazás"
+              title="Eredeti amerikai Clayton Mark minőség, közműépítő szakmai háttérrel"
+            />
             <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
               Több mint két évtizedes vízellátási kivitelezői tapasztalattal segítünk a megfelelő típus és beépítési
               mélység kiválasztásában, közvetlen ügyvezetői egyeztetéssel és gyors ajánlatadással.
@@ -91,7 +93,7 @@ export default function TermekekPage() {
         ))}
       </div>
 
-      <Panel aria-labelledby="how-it-works-title" className="mt-12 sm:mt-16">
+      <Panel aria-labelledby="how-it-works-title" className="mt-10 sm:mt-12">
         <div className="mb-8 flex items-start gap-4">
           <IconBadge icon={Snowflake} accent="cyan" size="md" />
           <SectionHeading
@@ -105,16 +107,18 @@ export default function TermekekPage() {
 
         <ol className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {frostFreeSteps.map((item) => (
-            <li key={item.step} className="rounded-3xl border border-line bg-white/90 p-6 shadow-sm">
-              <span className="font-mono text-xs font-black tracking-eyebrow text-brand">{item.step}</span>
-              <h3 className="mt-2 text-lg font-black text-ink">{item.title}</h3>
+            <li key={item.step} className="card-inset p-5 sm:p-6">
+              <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand text-sm font-black text-white tabular-nums">
+                {Number(item.step)}
+              </span>
+              <h3 className="mt-4 text-lg font-black text-ink">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.description}</p>
             </li>
           ))}
         </ol>
       </Panel>
 
-      <section aria-labelledby="product-faq-title" className="mt-12 sm:mt-16">
+      <section aria-labelledby="product-faq-title" className="mt-10 sm:mt-12">
         <SectionHeading
           id="product-faq-title"
           size="md"

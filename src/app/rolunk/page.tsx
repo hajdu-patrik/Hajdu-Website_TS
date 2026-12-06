@@ -26,12 +26,7 @@ export const metadata: Metadata = createPageMetadata({
 function ActivityGroupSection({ group, offset }: Readonly<{ group: ActivityGroup; offset: number }>) {
   return (
     <section aria-labelledby={`${group.id}-title`} className="mt-10 first:mt-0 sm:mt-12">
-      <div className="mb-5">
-        <p className="eyebrow">{group.eyebrow}</p>
-        <h3 id={`${group.id}-title`} className="mt-1 text-xl font-black tracking-tight text-ink uppercase sm:text-2xl">
-          {group.title}
-        </h3>
-      </div>
+      <SectionHeading as="h3" id={`${group.id}-title`} size="sm" eyebrow={group.eyebrow} title={group.title} className="mb-5" />
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {group.items.map((item, index) => (
           <FeatureCard key={item.text} as="li" icon={item.icon} accent={accentAt(offset + index)} title={item.text} />

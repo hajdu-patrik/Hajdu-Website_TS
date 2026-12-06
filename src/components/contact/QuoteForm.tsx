@@ -22,8 +22,7 @@ type SubmitResult =
   | { status: "fallback"; mailtoHref: string; summaryText: string; recipient: string }
   | { status: "error"; message: string };
 
-const fieldClass =
-  "mt-1.5 w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm font-medium text-ink shadow-xs transition-colors placeholder:text-slate-400 focus:border-brand focus:outline-none";
+const fieldClass = "field";
 
 function subscribeNoop() {
   return () => {};
@@ -136,7 +135,7 @@ export function QuoteForm() {
     return (
       <div
         role="status"
-        className="rounded-3xl border border-emerald-500/35 bg-emerald-500/10 p-6 text-ink sm:p-8"
+        className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-6 text-ink sm:p-8"
       >
         <div className="flex items-start gap-4">
           <CheckCircle2 size={28} className="shrink-0 text-emerald-700" aria-hidden="true" />
@@ -292,7 +291,7 @@ export function QuoteForm() {
         />
       </div>
 
-      <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-white/80 p-4 text-sm text-ink-muted">
+      <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-canvas p-4 text-sm text-ink-muted">
         <input
           type="checkbox"
           required
@@ -302,7 +301,7 @@ export function QuoteForm() {
         />
         <span>
           Elolvastam és elfogadom az{" "}
-          <Link href="/adatkezeles" className="font-bold text-brand underline underline-offset-4">
+          <Link href="/adatkezeles" className="link-inline">
             Adatkezelési tájékoztatót
           </Link>
           , és hozzájárulok, hogy megadott adataimat az ajánlatkérés megválaszolásához kezeljék.
@@ -316,7 +315,7 @@ export function QuoteForm() {
       ) : null}
 
       {result.status === "fallback" ? (
-        <div role="status" className="space-y-4 rounded-3xl border border-brand/25 bg-white p-5 shadow-sm">
+        <div role="status" className="card space-y-4 border-brand/25 p-5">
           <div>
             <p className="eyebrow">Előkészített ajánlatkérés</p>
             <p className="mt-1 text-sm leading-relaxed text-ink-muted">
@@ -340,7 +339,7 @@ export function QuoteForm() {
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
         <Button type="submit" size="lg" disabled={result.status === "submitting"}>
-          <Send size={16} />
+          <Send size={18} />
           {result.status === "submitting" ? "Küldés folyamatban..." : "Ajánlatkérés küldése"}
         </Button>
         <p className="text-xs text-ink-subtle">Válaszidő munkanapokon jellemzően 24 órán belül.</p>

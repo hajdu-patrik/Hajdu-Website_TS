@@ -68,7 +68,7 @@ export default function ImpresszumPage() {
         description="A hajdu.hu weboldal üzemeltetőjének és tárhelyszolgáltatójának hivatalos adatai."
       />
 
-      <div className="space-y-8">
+      <div className="space-y-10 sm:space-y-12">
         <Panel aria-labelledby="operator-title">
           <div className="mb-6 flex items-center gap-3">
             <IconBadge icon={Building2} size="sm" />
@@ -91,7 +91,7 @@ export default function ImpresszumPage() {
             A weboldalon megjelenő minden szöveg, referenciafotó, grafikai elem és logó a {company.name} tulajdonát
             képezi, azok engedély nélküli másolása vagy kereskedelmi felhasználása tilos. A személyes adatok kezeléséről
             részletesen az{" "}
-            <Link href="/adatkezeles" className="font-bold text-brand underline underline-offset-4">
+            <Link href="/adatkezeles" className="link-inline">
               Adatkezelési tájékoztató
             </Link>{" "}
             oldalon olvashat.

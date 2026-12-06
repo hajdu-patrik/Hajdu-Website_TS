@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
-import { Menu, X } from "lucide-react";
-import { navItems } from "@/content/site";
+import { ChevronRight, Mail, Menu, Phone, X } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { company, navItems } from "@/content/site";
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
@@ -59,9 +60,9 @@ export function MobileMenu({ logo }: MobileMenuProps) {
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
         aria-label="Mobil menü megnyitása"
-        className="inline-flex size-12 items-center justify-center rounded-xl text-ink transition-colors duration-200 hover:bg-slate-100 lg:hidden"
+        className="btn-icon lg:hidden"
       >
-        <Menu size={32} />
+        <Menu size={22} />
       </button>
 
       <dialog
@@ -72,25 +73,25 @@ export function MobileMenu({ logo }: MobileMenuProps) {
         onClick={closeOnLinkClick}
         className={clsx(
           "m-0 size-full max-h-none max-w-none overflow-y-auto bg-white text-ink open:flex open:flex-col lg:hidden",
-          "-translate-y-5 opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-300 ease-out",
-          "open:translate-y-0 open:opacity-100 starting:open:-translate-y-5 starting:open:opacity-0",
+          "-translate-y-3 opacity-0 transition-[opacity,translate,overlay,display] transition-discrete duration-300 ease-out",
+          "open:translate-y-0 open:opacity-100 starting:open:-translate-y-3 starting:open:opacity-0",
         )}
       >
-        <div className="flex h-20 shrink-0 items-center justify-between px-4 sm:h-24 sm:px-6">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-line/80 px-4 sm:h-18 sm:px-6">
           {logo}
           <button
             ref={closeButtonRef}
             type="button"
             onClick={close}
             aria-label="Mobil menü bezárása"
-            className="inline-flex size-12 items-center justify-center rounded-xl text-ink transition-colors duration-200 hover:bg-slate-100"
+            className="btn-icon"
           >
-            <X size={32} />
+            <X size={22} />
           </button>
         </div>
 
-        <nav aria-label="Elsődleges navigáció" className="flex grow items-center justify-center px-6 pt-4 pb-24">
-          <ul className="flex flex-col items-center gap-3">
+        <nav aria-label="Elsődleges navigáció" className="px-4 pt-4 sm:px-6">
+          <ul className="divide-y divide-line">
             {navItems.map((item) => {
               const isCurrent = pathname === item.href;
 
@@ -100,18 +101,38 @@ export function MobileMenu({ logo }: MobileMenuProps) {
                     href={item.href}
                     aria-current={isCurrent ? "page" : undefined}
                     className={clsx(
-                      "relative inline-flex min-h-14 items-center text-2xl font-black tracking-tight uppercase transition-colors duration-200 hover:text-brand sm:text-3xl",
-                      isCurrent &&
-                        "text-brand after:absolute after:inset-x-0 after:bottom-2 after:h-1 after:rounded-full after:bg-brand",
+                      "flex min-h-15 items-center justify-between gap-4 text-xl font-black tracking-tight transition-colors duration-200",
+                      isCurrent ? "text-brand" : "text-ink hover:text-brand",
                     )}
                   >
-                    {item.label}
+                    <span className="flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className={clsx("h-5 w-1 rounded-full", isCurrent ? "bg-brand" : "bg-transparent")}
+                      />
+                      {item.label}
+                    </span>
+                    <ChevronRight size={20} aria-hidden="true" className={isCurrent ? "text-brand" : "text-ink-subtle"} />
                   </Link>
                 </li>
               );
             })}
           </ul>
         </nav>
+
+        <div className="mt-auto space-y-3 border-t border-line bg-canvas px-4 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6">
+          <div className="grid grid-cols-2 gap-3">
+            <Button href={company.phone.href}>
+              <Phone size={16} aria-hidden="true" />
+              Hívás
+            </Button>
+            <Button variant="secondary" href="/kapcsolat#ajanlatkeres">
+              <Mail size={16} aria-hidden="true" />
+              Ajánlat
+            </Button>
+          </div>
+          <p className="text-center text-xs text-ink-subtle">{company.address.full}</p>
+        </div>
       </dialog>
     </>
   );

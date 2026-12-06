@@ -7,7 +7,7 @@ import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { OpeningHoursList } from "@/components/OpeningHours";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { company, legalNavItems, managers, navItems, siteAuthor } from "@/content/site";
+import { company, legalNavItems, managers, siteAuthor } from "@/content/site";
 
 function ColumnTitle({ icon, children }: Readonly<{ icon: ReactNode; children: ReactNode }>) {
   return (
@@ -19,11 +19,11 @@ function ColumnTitle({ icon, children }: Readonly<{ icon: ReactNode; children: R
 }
 
 const managerLink =
-  "inline-flex min-h-6 max-w-full items-center py-1 text-xs break-all text-ink-muted transition-colors duration-200 hover:text-brand";
+  "inline-flex min-h-7 max-w-full items-center text-sm break-all text-ink-muted transition-colors duration-200 hover:text-brand";
 
 export function SiteFooter() {
   return (
-    <footer aria-labelledby="footer-heading" className="border-t border-line bg-white pt-12 pb-8 sm:pt-16">
+    <footer aria-labelledby="footer-heading" className="border-t border-line bg-white pt-12 pb-20 sm:pt-16 md:pb-8">
       <h2 id="footer-heading" className="sr-only">
         Lábléc és kapcsolati adatok
       </h2>
@@ -64,9 +64,9 @@ export function SiteFooter() {
             {managers.map((manager, index) => (
               <li
                 key={manager.email}
-                className={clsx("flex flex-col items-start border-l-2 pl-4", index === 0 ? "border-brand" : "border-slate-300")}
+                className={clsx("flex flex-col items-start border-l-2 pl-4", index === 0 ? "border-brand" : "border-line")}
               >
-                <p className="text-sm font-black text-ink">{manager.name}</p>
+                <p className="text-base font-black text-ink">{manager.name}</p>
                 <a href={`mailto:${manager.email}`} className={managerLink}>
                   {manager.email}
                 </a>
@@ -80,17 +80,17 @@ export function SiteFooter() {
 
         <div className="mx-auto w-full max-w-sm space-y-5 text-center md:text-left">
           <ColumnTitle icon={<FileText size={14} />}>Cégadatok és jog</ColumnTitle>
-          <dl className="mx-auto max-w-72 space-y-2 text-left text-xs text-ink-muted md:mx-0">
-            <div className="flex justify-between gap-3 border-b border-slate-100 pb-1.5">
+          <dl className="mx-auto max-w-72 space-y-2 text-left text-sm text-ink-muted md:mx-0">
+            <div className="flex justify-between gap-3 border-b border-line pb-1.5">
               <dt>Adószám:</dt>
-              <dd className="font-mono font-bold text-ink">{company.taxNumber}</dd>
+              <dd className="font-bold text-ink tabular-nums">{company.taxNumber}</dd>
             </div>
-            <div className="flex justify-between gap-3 border-b border-slate-100 pb-1.5">
+            <div className="flex justify-between gap-3 border-b border-line pb-1.5">
               <dt>Cégjegyzékszám:</dt>
-              <dd className="font-mono font-bold text-ink">{company.registrationNumber}</dd>
+              <dd className="font-bold text-ink tabular-nums">{company.registrationNumber}</dd>
             </div>
           </dl>
-          <p className="mx-auto flex max-w-72 items-center gap-2 rounded-xl border border-line bg-slate-50 px-3 py-2 text-left text-xs font-bold text-ink-soft md:mx-0">
+          <p className="mx-auto flex max-w-72 items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-2 text-left text-sm font-bold text-ink-soft md:mx-0">
             <ShieldCheck size={15} className="shrink-0 text-brand" aria-hidden="true" />
             Fővárosi Vízművek &amp; FCSM minősített
           </p>
@@ -99,7 +99,7 @@ export function SiteFooter() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-9 items-center text-xs font-bold text-ink-muted underline decoration-line underline-offset-4 transition-colors duration-200 hover:text-brand hover:decoration-brand"
+                  className="inline-flex min-h-9 items-center text-sm font-bold text-ink-muted underline decoration-line underline-offset-4 transition-colors duration-200 hover:text-brand hover:decoration-brand"
                 >
                   {item.label}
                 </Link>
@@ -109,50 +109,32 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      <Container className="mt-14 md:mt-16">
-        <div className="flex flex-col items-center justify-between gap-5 border-t border-slate-100 pt-8 text-xs font-bold tracking-button text-ink-subtle uppercase md:flex-row md:gap-4">
-          <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-left">
-            <p>
-              &copy; {new Date().getFullYear()} {company.name}
-            </p>
-            <p className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold tracking-normal normal-case md:justify-start">
-              <span>Készítette: {siteAuthor.name}</span>
-              <span aria-hidden="true">·</span>
-              <a
-                href={siteAuthor.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 transition-colors hover:text-brand"
-              >
-                <Github size={13} aria-hidden="true" />
-                GitHub
-              </a>
-              <span aria-hidden="true">·</span>
-              <a
-                href={siteAuthor.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 transition-colors hover:text-brand"
-              >
-                <Linkedin size={13} aria-hidden="true" />
-                LinkedIn
-              </a>
-            </p>
-          </div>
-          <nav aria-label="Lábléc navigáció">
-            <ul className="flex flex-wrap justify-center gap-x-5 sm:gap-x-6">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-brand"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+      <Container className="mt-12 md:mt-14">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-xs text-ink-subtle md:flex-row md:pr-16">
+          <p className="font-bold">
+            &copy; {new Date().getFullYear()} {company.name}
+          </p>
+          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span>Készítette: {siteAuthor.name}</span>
+            <a
+              href={siteAuthor.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-8 items-center gap-1.5 font-semibold transition-colors hover:text-brand"
+            >
+              <Github size={14} aria-hidden="true" />
+              GitHub
+            </a>
+            <a
+              href={siteAuthor.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-8 items-center gap-1.5 font-semibold transition-colors hover:text-brand"
+            >
+              <Linkedin size={14} aria-hidden="true" />
+              LinkedIn
+            </a>
+          </p>
         </div>
       </Container>
 

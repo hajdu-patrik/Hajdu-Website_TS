@@ -11,7 +11,7 @@ export function OpeningHoursList({ variant = "full", className }: OpeningHoursLi
   const compact = variant === "compact";
 
   return (
-    <dl className={clsx(compact ? "space-y-2 text-xs" : "space-y-2.5 text-sm", "text-ink-muted", className)}>
+    <dl className={clsx(compact ? "space-y-2 text-sm" : "space-y-2.5 text-sm", "text-ink-muted", className)}>
       {openingHours.map((entry) => {
         const closed = entry.days.length === 0;
 
@@ -20,11 +20,11 @@ export function OpeningHoursList({ variant = "full", className }: OpeningHoursLi
             key={entry.label}
             className={clsx(
               "flex justify-between gap-4 border-b last:border-b-0 last:pb-0",
-              compact ? "border-slate-100 pb-1" : "border-line pb-2.5",
+              compact ? "border-line pb-1" : "border-line pb-2.5",
             )}
           >
             <dt>{compact ? `${entry.shortLabel}:` : entry.label}</dt>
-            <dd className={clsx("whitespace-nowrap", closed ? "text-brand" : "text-ink", (closed || !compact) && "font-bold")}>
+            <dd className={clsx("whitespace-nowrap tabular-nums", closed ? "text-ink-subtle" : "text-ink", !compact && "font-bold")}>
               {entry.opens && entry.closes ? (
                 <>
                   <time dateTime={entry.opens}>{entry.opens}</time> -{" "}

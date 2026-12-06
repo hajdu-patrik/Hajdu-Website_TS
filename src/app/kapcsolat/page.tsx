@@ -65,8 +65,8 @@ export default function KapcsolatPage() {
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-3">
         <Panel aria-labelledby="main-contacts-title">
           <SectionHeading id="main-contacts-title" size="sm" title="Fő elérhetőségek" />
-          <address className="mt-6 not-italic">
-            <ul className="space-y-4">
+          <address className="mt-5 not-italic">
+            <ul className="space-y-3">
               <li>
                 <ContactItem
                   icon={Mail}
@@ -96,13 +96,15 @@ export default function KapcsolatPage() {
             </ul>
           </address>
 
-          <div className="mt-8 rounded-2xl border border-line bg-white/85 p-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="card mt-6 p-5">
+            <div className="flex items-start gap-1">
               <h3 className="label-caps flex items-center gap-2">
-                <Clock3 size={14} className="text-brand" />
+                <Clock3 size={14} className="text-brand" aria-hidden="true" />
                 Nyitvatartás
               </h3>
-              <OpeningStatusBadge />
+              <span className="-translate-y-3">
+                <OpeningStatusBadge />
+              </span>
             </div>
             <OpeningHoursList className="mt-4" />
           </div>
@@ -110,7 +112,7 @@ export default function KapcsolatPage() {
 
         <Panel aria-labelledby="map-title" className="xl:col-span-2">
           <SectionHeading id="map-title" size="sm" title="Térkép és útvonal" className="mb-4 sm:mb-5" />
-          <div className="overflow-hidden rounded-2xl border border-line bg-slate-100 shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-line bg-canvas">
             <MapEmbed
               title={`${company.name} térkép`}
               src={company.mapEmbedUrl}
@@ -126,10 +128,7 @@ export default function KapcsolatPage() {
           {managers.map((manager, index) => (
             <li
               key={manager.email}
-              className={clsx(
-                "rounded-2xl border bg-white/85 p-5 shadow-sm",
-                index === 0 ? "border-brand/30" : "border-line",
-              )}
+              className={clsx("card border-l-4 p-5", index === 0 ? "border-l-brand" : "border-l-line")}
             >
               <h3 className="text-lg font-black text-ink">{manager.name}</h3>
               <address className="mt-3 flex flex-col items-start gap-1 not-italic">

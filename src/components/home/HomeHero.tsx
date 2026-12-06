@@ -11,7 +11,7 @@ type HomeHeroProps = Readonly<{
 
 export function HomeHero({ advantages }: HomeHeroProps) {
   return (
-    <section aria-labelledby="home-hero-title" className="relative overflow-hidden py-16 sm:py-32">
+    <section aria-labelledby="home-hero-title" className="relative overflow-hidden py-16 sm:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 h-90 w-170 -translate-1/2 rounded-full bg-brand-cyan/10 blur-glow sm:h-125 sm:w-200"

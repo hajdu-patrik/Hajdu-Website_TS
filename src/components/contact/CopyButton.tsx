@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
 import { Check, Copy } from "lucide-react";
 
@@ -14,11 +14,16 @@ type CopyButtonProps = Readonly<{
 export function CopyButton({ value, label, className }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard API may be unavailable on non-secure origins; fail silently.
     }
@@ -31,14 +36,15 @@ export function CopyButton({ value, label, className }: CopyButtonProps) {
       aria-label={copied ? `${label} másolva` : `${label} másolása`}
       title={copied ? "Másolva!" : `${label} másolása`}
       className={clsx(
-        "inline-flex size-11 shrink-0 items-center justify-center rounded-xl border text-xs font-bold transition-colors duration-200",
-        copied
-          ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700"
-          : "border-line bg-slate-50/80 text-ink-subtle hover:border-brand/40 hover:bg-white hover:text-brand",
+        "btn-icon",
+        copied && "border-emerald-500/40 bg-emerald-50 text-emerald-700 hover:border-emerald-500/40 hover:text-emerald-700",
         className,
       )}
     >
       {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+      <span role="status" className="sr-only">
+        {copied ? `${label} másolva` : ""}
+      </span>
     </button>
   );
 }

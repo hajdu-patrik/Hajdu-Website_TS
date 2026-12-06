@@ -23,11 +23,11 @@ export function ScrollToTop() {
       href="#top"
       aria-label="Vissza az oldal tetejére"
       className={clsx(
-        "fixed right-4 bottom-5 z-40 inline-flex items-center justify-center rounded-2xl border border-brand/30 bg-brand p-3 text-white shadow-lg shadow-brand/10 transition-[opacity,translate,visibility,background-color] duration-300 hover:bg-brand-hover sm:right-8 sm:bottom-8 sm:p-4",
+        "fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex size-12 items-center justify-center rounded-xl bg-brand text-white shadow-lg shadow-brand/25 transition-[opacity,translate,visibility,background-color] duration-300 hover:bg-brand-hover sm:right-6 sm:bottom-6",
         isVisible ? "visible translate-y-0 opacity-100" : "invisible translate-y-5 opacity-0",
       )}
     >
-      <ChevronUp size={28} strokeWidth={3} />
+      <ChevronUp size={22} strokeWidth={2.75} />
     </a>
   );
 }

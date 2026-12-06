@@ -75,7 +75,7 @@ export const siteAuthor = {
 
 type NavItem = Readonly<{ label: string; href: string }>;
 
-/** Every public route, in menu order. The header and the footer read this list; the sitemap and llms.txt read `pages`. */
+/** Every public route, in menu order. The header navigation reads this list; the sitemap and llms.txt read `pages`. */
 export const navItems: readonly NavItem[] = [
   { label: "Főoldal", href: "/" },
   { label: "Rólunk", href: "/rolunk" },

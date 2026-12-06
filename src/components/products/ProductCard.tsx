@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowRight, Award, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { CheckList } from "@/components/ui/Card";
 import type { Product } from "@/content/products";
 import { quoteEmail } from "@/content/site";
 
@@ -18,9 +19,9 @@ export function ProductCard({ product, isLcp = false }: ProductCardProps) {
     <section
       id={product.id}
       aria-labelledby={titleId}
-      className="product-card group mx-auto flex h-full w-full max-w-xl flex-col rounded-4xl border bg-white p-4 transition duration-300 lg:max-w-none"
+      className="product-card group mx-auto flex h-full w-full max-w-xl flex-col rounded-3xl border bg-white p-3 shadow-xs transition duration-300 sm:p-4 lg:max-w-none"
     >
-      <div className="relative mb-6 h-72 shrink-0 overflow-hidden rounded-3xl bg-slate-100 sm:mb-8 sm:h-96 lg:h-112">
+      <div className="relative mb-6 h-72 shrink-0 overflow-hidden rounded-2xl bg-canvas sm:mb-8 sm:h-96 lg:h-112">
         <Image
           src={product.image}
           alt={product.alt}
@@ -31,7 +32,7 @@ export function ProductCard({ product, isLcp = false }: ProductCardProps) {
           className="object-contain p-4 transition-transform duration-700 group-focus-within:scale-102 group-hover:scale-102 sm:p-6"
         />
         {product.brand ? (
-          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-white/95 px-3.5 py-1.5 text-xs font-black tracking-label text-brand uppercase shadow-sm backdrop-blur-sm">
+          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-brand/20 bg-white px-3.5 py-1.5 text-xs font-black tracking-label text-brand uppercase shadow-xs">
             <Award size={14} aria-hidden="true" />
             {product.brand}
           </span>
@@ -45,20 +46,11 @@ export function ProductCard({ product, isLcp = false }: ProductCardProps) {
         </h2>
         <p className="lead mb-6 sm:mb-7">{product.description}</p>
 
-        <ul className="mb-6 space-y-2.5 text-left">
-          {product.features.map((feature) => (
-            <li
-              key={feature}
-              className="rounded-2xl border border-line bg-slate-50 px-4 py-3.5 text-sm font-bold text-ink-soft"
-            >
-              {feature}
-            </li>
-          ))}
-        </ul>
+        <CheckList items={product.features} className="mb-7" />
 
-        <div className="mb-8 rounded-2xl border border-line bg-white p-4 text-left">
+        <div className="card-inset mb-8 p-4 text-left">
           <h3 className="label-caps mb-3">Műszaki és forgalmazási adatok</h3>
-          <dl className="divide-y divide-slate-100 text-sm">
+          <dl className="divide-y divide-line text-sm">
             {product.specs.map((spec) => (
               <div key={spec.label} className="flex flex-col gap-0.5 py-2 first:pt-0 last:pb-0 sm:flex-row sm:justify-between sm:gap-4">
                 <dt className="shrink-0 font-semibold text-ink-subtle">{spec.label}</dt>
@@ -75,7 +67,7 @@ export function ProductCard({ product, isLcp = false }: ProductCardProps) {
             href={`/kapcsolat?termek=${encodeURIComponent(product.id)}#ajanlatkeres`}
           >
             Online ajánlatot kérek
-            <ArrowRight size={16} />
+            <ArrowRight size={18} />
             <span className="sr-only">: {product.title}</span>
           </Button>
           <a

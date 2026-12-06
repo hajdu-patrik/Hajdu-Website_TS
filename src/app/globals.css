@@ -16,14 +16,7 @@
 
   --blur-glow: 7rem;
 
-  --animate-float: float 12s ease-in-out infinite;
   --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes float {
-    50% {
-      transform: translate(18px, -10px);
-    }
-  }
 
   @keyframes fade-up {
     from {
@@ -46,7 +39,7 @@
 @layer base {
   html {
     /* Keeps anchored sections clear of the sticky header. */
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -89,6 +82,33 @@
     @apply text-base leading-relaxed text-ink-muted sm:text-lg;
   }
 
+  /* Radius scale used across the site: panel 3xl > card 2xl > control xl > status chip full. */
+
+  /* A quiet bordered surface for content inside panels and grids. */
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-xs;
+  }
+
+  /* Square icon-only control: copy, close, previous/next, menu toggle and social links. */
+  .btn-icon {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-ink-soft transition-colors duration-200 hover:border-brand/40 hover:text-brand disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  /* A tinted box inside a white panel or card. */
+  .card-inset {
+    @apply rounded-2xl border border-line bg-canvas;
+  }
+
+  /* Links inside running text. */
+  .link-inline {
+    @apply font-bold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand;
+  }
+
+  /* Text inputs, selects and textareas. */
+  .field {
+    @apply mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium text-ink shadow-xs transition-colors placeholder:text-slate-400 focus:border-brand focus:outline-none;
+  }
+
   /* The featured (first) product stays highlighted until another card is hovered or focused.
      The base border lives here, not in a utility, so the rules below can override it. */
   .product-card {
@@ -97,32 +117,20 @@
 
   .product-grid:not(:has(> .product-card:focus-within)) > .product-card:first-child,
   .product-grid > .product-card:focus-within {
-    @apply border-brand shadow-2xl;
+    @apply border-brand shadow-lg;
   }
 
   @media (hover: hover) {
     .product-grid:has(> .product-card:hover) > .product-card:first-child:not(:hover, :focus-within) {
-      @apply border-line shadow-none;
+      @apply border-line shadow-xs;
     }
 
     .product-grid > .product-card:hover {
-      @apply border-brand shadow-2xl;
+      @apply border-brand shadow-lg;
     }
   }
 
-  .error-backdrop {
-    background:
-      radial-gradient(circle at top left, rgb(34 211 238 / 0.25), transparent 45%),
-      radial-gradient(circle at bottom right, color-mix(in srgb, var(--color-brand) 15%, transparent), transparent 40%),
-      linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
-  }
 
-  .grid-pattern {
-    background-image:
-      linear-gradient(to right, rgb(15 23 42 / 0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(15 23 42 / 0.08) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
 }
 
 @keyframes marquee-scroll {

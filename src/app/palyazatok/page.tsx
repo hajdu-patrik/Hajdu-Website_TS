@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Award, Percent, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { IconBadge } from "@/components/ui/Card";
+import { CheckList, IconBadge } from "@/components/ui/Card";
 import { PageShell } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/Heading";
 import { grant } from "@/content/grant";
@@ -23,7 +23,7 @@ export const metadata: Metadata = createPageMetadata({
 
 function StatTile({ icon, label, value }: Readonly<{ icon: LucideIcon; label: string; value: string }>) {
   return (
-    <div className="flex items-center gap-4 rounded-3xl border border-line bg-white/85 p-5 shadow-sm sm:gap-5 sm:p-6">
+    <div className="card-inset flex items-center gap-4 p-5 sm:gap-5 sm:p-6">
       <IconBadge icon={icon} tone="solid" size="lg" />
       <div className="min-w-0 flex-1">
         <p className="label-caps">{label}</p>
@@ -37,7 +37,7 @@ function SubHeading({ id, children }: Readonly<{ id: string; children: ReactNode
   return (
     <h3
       id={id}
-      className="mb-4 flex items-center gap-3 text-xl font-bold text-ink before:size-2 before:shrink-0 before:rounded-full before:bg-brand"
+      className="mb-4 flex items-center gap-3 text-xl font-black text-ink before:size-2 before:shrink-0 before:rounded-full before:bg-brand"
     >
       {children}
     </h3>
@@ -73,7 +73,7 @@ export default function PalyazatokPage() {
 
       <article
         aria-labelledby="project-title"
-        className="overflow-hidden rounded-4xl border border-line bg-white shadow-sm"
+        className="overflow-hidden rounded-3xl border border-line bg-white shadow-xs"
       >
         <div className="relative h-72 w-full border-b border-line bg-white sm:h-80 md:h-112">
           <Image
@@ -85,7 +85,7 @@ export default function PalyazatokPage() {
             fetchPriority="high"
             className="object-contain"
           />
-          <span className="absolute bottom-5 left-5 rounded-full bg-brand px-4 py-1 text-xs font-bold tracking-widest text-white uppercase sm:bottom-8 sm:left-8">
+          <span className="absolute bottom-5 left-5 rounded-full bg-brand px-3.5 py-1 text-xs font-bold tracking-label text-white uppercase sm:bottom-8 sm:left-8">
             Sikeres projekt
           </span>
         </div>
@@ -120,19 +120,10 @@ export default function PalyazatokPage() {
 
           <section aria-labelledby="project-results-title">
             <SubHeading id="project-results-title">Fő eredmények</SubHeading>
-            <ul className="space-y-3.5">
-              {grant.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-2xl border border-line bg-white px-4 py-4 text-base font-bold text-ink-soft shadow-sm"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <CheckList items={grant.highlights} />
           </section>
 
-          <div className="flex flex-col justify-between gap-4 border-t border-slate-100 pt-8 font-mono text-sm text-ink-subtle sm:flex-row">
+          <div className="flex flex-col justify-between gap-4 border-t border-line pt-8 text-sm text-ink-subtle tabular-nums sm:flex-row">
             <p>
               Azonosító: <span className="font-bold break-all text-brand">{grant.identifier}</span>
             </p>

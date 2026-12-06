@@ -50,26 +50,10 @@ export function ErrorPageCard({
   return (
     <section
       aria-labelledby="error-page-title"
-      className="error-backdrop relative isolate flex min-h-[calc(100vh-8rem)] items-center justify-center overflow-hidden px-4 py-12 sm:px-6 sm:py-16"
+      className="flex min-h-[calc(100svh-8rem)] items-center justify-center bg-canvas px-4 py-12 sm:px-6 sm:py-16"
     >
-      <div aria-hidden="true" className="grid-pattern pointer-events-none absolute inset-0 opacity-40" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-14 -left-24 size-72 animate-float rounded-full bg-cyan-300/40 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        style={{ animationDelay: "-6s" }}
-        className="pointer-events-none absolute right-0 -bottom-16 size-80 animate-float rounded-full bg-indigo-300/30 blur-3xl"
-      />
-
-      <div className="relative w-full max-w-3xl animate-fade-up overflow-hidden rounded-4xl border border-white/75 bg-white/85 p-6 text-center shadow-elevated backdrop-blur-2xl sm:p-8 md:p-12">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-linear-to-r from-cyan-200/70 via-white/0 to-indigo-200/70"
-        />
-
-        <div className="relative mx-auto mb-7 inline-flex rounded-3xl border border-line bg-white p-4 text-brand shadow-xl shadow-brand/10 sm:mb-8 sm:p-5">
+      <div className="relative w-full max-w-3xl animate-fade-up rounded-3xl border border-line bg-white p-6 text-center shadow-xs sm:p-8 md:p-12">
+        <div className="relative mx-auto mb-7 inline-flex rounded-2xl border border-brand/20 bg-brand/10 p-4 text-brand sm:mb-8 sm:p-5">
           <Icon size={72} strokeWidth={1.9} />
         </div>
 

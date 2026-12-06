@@ -34,7 +34,7 @@ export default function AdatkezelesPage() {
         description="Átlátható tájékoztatás a hajdu.hu látogatása és az ajánlatkérés során kezelt adatokról az EU 2016/679 rendelete (GDPR) alapján."
       />
 
-      <div className="space-y-6">
+      <div className="space-y-10 sm:space-y-12">
         <Panel aria-labelledby="controller-title">
           <SectionHeading id="controller-title" size="sm" title="1. Adatkezelő adatai" className="mb-4" />
           <div className="space-y-2 text-sm leading-relaxed text-ink-muted sm:text-base">
@@ -48,11 +48,11 @@ export default function AdatkezelesPage() {
             </p>
             <p>
               <strong className="text-ink">Elérhetőség:</strong>{" "}
-              <a href={`mailto:${company.email}`} className="font-bold text-brand underline underline-offset-4">
+              <a href={`mailto:${company.email}`} className="link-inline">
                 {company.email}
               </a>
               ,{" "}
-              <a href={company.phone.href} className="font-bold text-brand underline underline-offset-4">
+              <a href={company.phone.href} className="link-inline">
                 {company.phone.display}
               </a>
             </p>
@@ -69,7 +69,7 @@ export default function AdatkezelesPage() {
           <div className="space-y-3 text-sm leading-relaxed text-ink-muted sm:text-base">
             <p>
               A{" "}
-              <Link href="/kapcsolat#ajanlatkeres" className="font-bold text-brand underline underline-offset-4">
+              <Link href="/kapcsolat#ajanlatkeres" className="link-inline">
                 Kapcsolat
               </Link>{" "}
               oldalon található ajánlatkérő űrlap beküldésekor vagy közvetlen e-mailes megkeresés esetén az Ön által
@@ -119,7 +119,7 @@ export default function AdatkezelesPage() {
             <p>
               Ön bármikor kérhet tájékoztatást a kezelt személyes adatairól, kérheti azok helyesbítését, törlését, az
               adatkezelés korlátozását, vagy visszavonhatja hozzájárulását a{" "}
-              <a href={`mailto:${company.email}`} className="font-bold text-brand underline underline-offset-4">
+              <a href={`mailto:${company.email}`} className="link-inline">
                 {company.email}
               </a>{" "}
               e-mail-címen.
@@ -132,7 +132,7 @@ export default function AdatkezelesPage() {
                 href="https://naih.hu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-brand underline underline-offset-4"
+                className="link-inline"
               >
                 naih.hu
               </a>

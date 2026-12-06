@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { LucideIcon } from "lucide-react";
+import { Check, type LucideIcon } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { accents, type Accent } from "@/components/ui/accents";
 
@@ -24,7 +24,7 @@ export function IconBadge({ icon: Icon, accent = "brand", tone = "tint", size = 
       className={clsx(
         "inline-flex shrink-0 items-center justify-center border",
         badgeSizes[size].box,
-        tone === "solid" ? "border-brand/20 bg-brand text-white shadow-md" : accents[accent].badge,
+        tone === "solid" ? "border-brand/20 bg-brand text-white shadow-sm" : accents[accent].badge,
         className,
       )}
     >
@@ -44,7 +44,7 @@ type FeatureCardProps = Readonly<{
   children?: ReactNode;
 }>;
 
-/** A white card with an accent icon, a hover bar and short text. */
+/** A static card with an accent icon and short text. It is not interactive, so it has no hover state. */
 export function FeatureCard({
   icon,
   accent,
@@ -54,31 +54,17 @@ export function FeatureCard({
   as: Tag = "article",
   children,
 }: FeatureCardProps) {
-  const style = accents[accent];
   const large = size === "lg";
 
   return (
-    <Tag
-      className={clsx(
-        "group relative overflow-hidden border border-line bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md",
-        large ? "rounded-3xl p-5 sm:p-8" : "rounded-2xl p-5",
-        style.hoverBorder,
-      )}
-    >
-      <span
-        aria-hidden="true"
-        className={clsx(
-          "pointer-events-none absolute inset-x-0 top-0 h-1 bg-linear-to-r opacity-0 transition-opacity duration-300 group-hover:opacity-100",
-          style.bar,
-        )}
-      />
+    <Tag className={clsx("card", large ? "p-5 sm:p-7" : "p-5")}>
       <div className={clsx("flex gap-4", large ? "items-center" : "items-start")}>
         <IconBadge icon={icon} accent={accent} />
         <Title
           className={clsx(
-            "transition-colors duration-300",
-            style.hoverText,
-            large ? "text-lg font-black text-ink sm:text-xl" : "pt-1.5 text-sm leading-relaxed font-bold text-ink-soft sm:pt-1 sm:text-base",
+            large
+              ? "text-lg leading-snug font-black text-ink sm:text-xl"
+              : "pt-1.5 text-sm leading-relaxed font-bold text-ink-soft sm:pt-1 sm:text-base",
           )}
         >
           {title}
@@ -98,6 +84,9 @@ type ContactItemProps = Readonly<{
   action?: ReactNode;
 }>;
 
+const contactCard = "card flex w-full items-center gap-3 px-4 py-3.5 sm:px-5 sm:py-4";
+const contactCardHover = "transition-colors duration-200 hover:border-brand/40";
+
 /** An icon, a small caps label and a value; full-width card with optional trailing action button. */
 export function ContactItem({ icon, label, value, href, action }: ContactItemProps) {
   const inner = (
@@ -105,19 +94,16 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
       <IconBadge icon={icon} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="label-caps block">{label}</span>
-        <span className="mt-1 block text-sm font-bold break-words text-ink transition-colors group-hover:text-brand">
+        <span className="mt-0.5 block text-sm font-bold break-words text-ink transition-colors group-hover:text-brand sm:text-base">
           {value}
         </span>
       </span>
     </>
   );
 
-  const cardBase =
-    "flex w-full items-center gap-3 rounded-2xl border border-line bg-white/80 px-5 py-4 shadow-sm";
-
   if (!href) {
     return (
-      <div className={cardBase}>
+      <div className={contactCard}>
         <div className="flex min-w-0 flex-1 items-center gap-4">{inner}</div>
         {action ? <div className="shrink-0">{action}</div> : null}
       </div>
@@ -126,25 +112,14 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
 
   if (!action) {
     return (
-      <a
-        href={href}
-        className={clsx(
-          cardBase,
-          "group gap-4 transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-white hover:shadow-md",
-        )}
-      >
+      <a href={href} className={clsx(contactCard, contactCardHover, "group gap-4")}>
         {inner}
       </a>
     );
   }
 
   return (
-    <div
-      className={clsx(
-        cardBase,
-        "transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-white hover:shadow-md",
-      )}
-    >
+    <div className={clsx(contactCard, contactCardHover)}>
       <a href={href} className="group flex min-w-0 flex-1 items-center gap-4">
         {inner}
       </a>
@@ -153,30 +128,40 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
   );
 }
 
+type CheckListProps = Readonly<{
+  items: readonly string[];
+  className?: string;
+}>;
+
+/** A list of short statements, each with a brand check mark. */
+export function CheckList({ items, className }: CheckListProps) {
+  return (
+    <ul className={clsx("space-y-3", className)}>
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3 text-left text-sm leading-relaxed font-bold text-ink-soft sm:text-base">
+          <span
+            aria-hidden="true"
+            className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand sm:mt-1"
+          >
+            <Check size={13} strokeWidth={3} />
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 type PanelProps = HTMLAttributes<HTMLElement> &
   Readonly<{
     as?: "section" | "article" | "div";
   }>;
 
-/** A large rounded surface with a soft gradient and two decorative glows. */
+/** The large white surface that groups one section of an inner page. */
 export function Panel({ as: Tag = "section", className, children, ...props }: PanelProps) {
   return (
-    <Tag
-      className={clsx(
-        "relative overflow-hidden rounded-4xl border border-line bg-linear-to-br from-white via-slate-50 to-cyan-50/40 p-5 shadow-sm sm:p-6 md:p-8",
-        className,
-      )}
-      {...props}
-    >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-12 -left-12 size-28 rounded-full bg-cyan-200/40 blur-3xl"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -bottom-12 size-32 rounded-full bg-blue-200/35 blur-3xl"
-      />
-      <div className="relative">{children}</div>
+    <Tag className={clsx("rounded-3xl border border-line bg-white p-5 shadow-xs sm:p-7 md:p-9", className)} {...props}>
+      {children}
     </Tag>
   );
 }

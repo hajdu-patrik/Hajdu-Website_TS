@@ -3,15 +3,15 @@ import clsx from "clsx";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 const variantClasses = {
-  primary: "rounded-2xl bg-brand text-white shadow-md shadow-brand/10 hover:bg-brand-hover",
-  secondary: "rounded-2xl border border-line bg-white/80 text-ink hover:border-brand/40 hover:text-brand",
-  dark: "rounded-2xl bg-ink text-white shadow-md hover:bg-slate-800",
+  primary: "bg-brand text-white shadow-sm shadow-brand/20 hover:bg-brand-hover",
+  secondary: "border border-line bg-white text-ink hover:border-brand/40 hover:text-brand",
+  dark: "bg-ink text-white shadow-sm hover:bg-slate-800",
 } as const;
 
 const sizeClasses = {
-  sm: "px-4 py-2.5 text-xs",
-  md: "px-6 py-4 text-xs",
-  lg: "px-6 py-4 text-xs sm:px-7 sm:text-sm",
+  sm: "min-h-10 px-4 py-2 text-xs",
+  md: "min-h-12 px-5 py-3 text-xs",
+  lg: "min-h-12 px-6 py-3.5 text-xs sm:min-h-13 sm:px-7 sm:text-sm",
 } as const;
 
 type ButtonVariant = keyof typeof variantClasses | "icon";
@@ -40,14 +40,11 @@ function buttonClassName({
   className,
 }: Omit<ButtonStyleProps, "children">): string {
   if (variant === "icon") {
-    return clsx(
-      "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-slate-100 text-brand shadow-sm transition duration-200 hover:scale-105 hover:border-brand/30 hover:bg-white",
-      className,
-    );
+    return clsx("btn-icon", className);
   }
 
   return clsx(
-    "inline-flex min-h-11 items-center justify-center gap-2 text-center font-black tracking-button uppercase transition duration-200 hover:scale-102",
+    "inline-flex items-center justify-center gap-2 rounded-xl text-center font-black tracking-button uppercase transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60",
     variantClasses[variant],
     sizeClasses[size],
     fullWidth && "w-full",
