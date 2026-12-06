@@ -28,7 +28,7 @@ export const products: readonly Product[] = [
     alt: "Clayton Mark fagymentes kerti csap termékfotó kültéri vízvételi ponthoz",
     emailSubject: "Érdeklődés: Fagymentes kerti csap (Clayton Mark)",
     features: [
-      "Fagyhatár alatti szelep – téli víztelenítés nélkül is használható",
+      "Fagyhatár alatti szelep, téli víztelenítés nélkül is használható",
       "Erős öntöttvas csaptest, sárgaréz kifolyó és rozsdaálló szár",
       "Kertes házakhoz, gazdaságokhoz és üzemi udvarokhoz is ideális",
     ],
@@ -81,13 +81,13 @@ export const frostFreeSteps: readonly HowItWorksStep[] = [
     step: "02",
     title: "Automatikus vízleeresztés",
     description:
-      "A kar elzárásakor az állványcsőben maradó víz a föld alatti leeresztőnyíláson át automatikusan távozik a kavicságyba – a felszíni csőszakasz teljesen üres marad.",
+      "A kar elzárásakor az állványcsőben maradó víz a föld alatti leeresztőnyíláson át automatikusan távozik a kavicságyba, így a felszíni csőszakasz teljesen üres marad.",
   },
   {
     step: "03",
     title: "Azonnali vízvétel télen is",
     description:
-      "Fagyos időben is elég felhajtani a kart: nincs szükség őszi téliesítésre, víztelenítő aknára vagy külön elzárásra – egész évben azonnal használható.",
+      "Fagyos időben is elég felhajtani a kart: nincs szükség őszi téliesítésre, víztelenítő aknára vagy külön elzárásra, a csap egész évben azonnal használható.",
   },
 ];
 

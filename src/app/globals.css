@@ -142,7 +142,7 @@
 }
 
 .marquee-group:hover .marquee-track,
-.marquee-track[data-paused="true"] {
+.marquee-group:focus-within .marquee-track {
   animation-play-state: paused;
 }
 

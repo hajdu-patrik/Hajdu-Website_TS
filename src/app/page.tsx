@@ -34,7 +34,7 @@ export default function HomePage() {
     <>
       <JsonLd data={createPageJsonLd({ path, name: title, description })} />
       <HomeHero advantages={advantages} />
-      <CompanyShowcase id="suppliers-title" title="Főbb beszállítóink" companies={suppliers} duration={30} />
+      <CompanyShowcase id="suppliers-title" title="Főbb beszállítóink" companies={suppliers} duration={48} />
 
       <div className="relative overflow-hidden bg-linear-to-br from-slate-50 via-white to-cyan-50/30">
         <div
@@ -62,7 +62,7 @@ export default function HomePage() {
         <ContactCta />
       </div>
 
-      <CompanyShowcase id="clients-title" title="Főbb megrendelőink" companies={mainClients} duration={42} />
+      <CompanyShowcase id="clients-title" title="Főbb megrendelőink" companies={mainClients} duration={68} />
     </>
   );
 }

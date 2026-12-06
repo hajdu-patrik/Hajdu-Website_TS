@@ -111,7 +111,7 @@ export async function POST(request: Request) {
   }
 
   const topicLabel = ALLOWED_TOPICS[topic];
-  const subject = `Ajánlatkérés (hajdu.hu): ${topicLabel} – ${name}`;
+  const subject = `Ajánlatkérés (hajdu.hu): ${topicLabel} (${name})`;
 
   const textLines = [
     `Új ajánlatkérés érkezett a ${company.name} weboldaláról:`,
@@ -146,7 +146,7 @@ export async function POST(request: Request) {
 
   const htmlBody = `
     <div style="font-family: Arial, sans-serif; color: #0f172b; line-height: 1.6; max-width: 640px;">
-      <h2 style="color: #0001f9; margin-bottom: 16px;">Új ajánlatkérés – hajdu.hu</h2>
+      <h2 style="color: #0001f9; margin-bottom: 16px;">Új ajánlatkérés (hajdu.hu)</h2>
       <table style="border-collapse: collapse; width: 100%; margin-bottom: 20px;">
         <tr><td style="padding: 6px 12px 6px 0; font-weight: bold;">Téma:</td><td style="padding: 6px 0;">${escapeHtml(topicLabel)}</td></tr>
         <tr><td style="padding: 6px 12px 6px 0; font-weight: bold;">Név:</td><td style="padding: 6px 0;">${escapeHtml(name)}</td></tr>

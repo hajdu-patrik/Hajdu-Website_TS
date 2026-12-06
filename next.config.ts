@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
 function contentSecurityPolicy(isDev: boolean): string {
-  // Vercel injects its feedback toolbar on preview deployments only.
-  const isPreview = process.env.VERCEL_ENV === "preview";
-  const toolbar = (sources: string) => (isPreview ? ` ${sources}` : "");
+  // Vercel injects its toolbar for signed-in team members on both preview and production deployments.
+  const isVercel = Boolean(process.env.VERCEL);
+  const toolbar = (sources: string) => (isVercel ? ` ${sources}` : "");
 
   const directives: Record<string, string> = {
     "default-src": "'self'",

@@ -79,7 +79,7 @@ export default function TermekekPage() {
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
               Több mint két évtizedes vízellátási kivitelezői tapasztalattal segítünk a megfelelő típus és beépítési
-              mélység kiválasztásában – közvetlen ügyvezetői egyeztetéssel, gyors ajánlatadással.
+              mélység kiválasztásában, közvetlen ügyvezetői egyeztetéssel és gyors ajánlatadással.
             </p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function TermekekPage() {
             size="md"
             eyebrow="Működési elv"
             title="Hogyan marad fagymentes a csap télen is?"
-            description="A titok a fagyhatár alatti szelep és az automatikus leürülés kombinációja – nincs felszíni víz, ami megfagyhatna."
+            description="A titok a fagyhatár alatti szelep és az automatikus leürülés kombinációja, így nem marad felszíni víz, ami megfagyhatna."
           />
         </div>
 

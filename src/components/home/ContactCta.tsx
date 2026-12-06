@@ -15,7 +15,7 @@ export function ContactCta() {
               id="contact-cta-title"
               className="mt-2 text-3xl leading-tight font-black text-ink sm:text-4xl md:text-5xl"
             >
-              Írjon vagy hívjon minket – szívesen segítünk!
+              Írjon vagy hívjon minket, szívesen segítünk!
             </h2>
           </div>
           <p className="lead max-w-2xl">

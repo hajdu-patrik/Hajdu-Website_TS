@@ -134,19 +134,19 @@ export function PhotoGrid({ photos, layout }: PhotoGridProps) {
         aria-label="Referenciafotó nagyítva"
         onClose={() => setActiveIndex(null)}
         onClick={closeOnBackdropClick}
-        className="m-auto w-full max-w-5xl rounded-4xl border border-white/15 bg-slate-950/95 p-3 text-white shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm sm:p-5"
+        className="m-auto w-full max-w-5xl rounded-4xl border border-line bg-white p-4 text-ink shadow-elevated backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm sm:p-6"
       >
         {activePhoto && activeIndex !== null ? (
           <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-4 px-1">
               <div className="min-w-0">
-                {activePhoto.category ? (
-                  <p className="text-xs font-bold tracking-label text-slate-300 uppercase">{activePhoto.category}</p>
-                ) : null}
-                <p className="truncate text-base font-black text-white sm:text-lg">{activePhoto.title ?? activePhoto.alt}</p>
+                {activePhoto.category ? <p className="eyebrow">{activePhoto.category}</p> : null}
+                <p className="mt-0.5 truncate text-base font-black text-ink sm:text-xl">
+                  {activePhoto.title ?? activePhoto.alt}
+                </p>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <span className="font-mono text-xs text-slate-300">
+              <div className="flex shrink-0 items-center gap-2.5">
+                <span className="font-mono text-xs font-bold text-ink-subtle">
                   {activeIndex + 1} / {photos.length}
                 </span>
                 <button
@@ -154,14 +154,14 @@ export function PhotoGrid({ photos, layout }: PhotoGridProps) {
                   type="button"
                   onClick={close}
                   aria-label="Nagyított kép bezárása"
-                  className="inline-flex size-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
+                  className="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-slate-50 text-ink transition-colors hover:border-brand/40 hover:bg-white hover:text-brand"
                 >
                   <X size={20} />
                 </button>
               </div>
             </div>
 
-            <div className="relative aspect-16/10 w-full overflow-hidden rounded-3xl bg-slate-900">
+            <div className="relative aspect-16/10 w-full overflow-hidden rounded-3xl border border-line bg-slate-100">
               <Image
                 src={activePhoto.src}
                 alt={activePhoto.alt}
@@ -172,14 +172,14 @@ export function PhotoGrid({ photos, layout }: PhotoGridProps) {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-              <p className="text-sm text-slate-300">{activePhoto.alt}</p>
+              <p className="text-sm text-ink-muted">{activePhoto.alt}</p>
               {photos.length > 1 ? (
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => step(-1)}
                     aria-label="Előző kép"
-                    className="inline-flex size-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
+                    className="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-slate-50 text-ink transition-colors hover:border-brand/40 hover:bg-white hover:text-brand"
                   >
                     <ChevronLeft size={20} />
                   </button>
@@ -187,7 +187,7 @@ export function PhotoGrid({ photos, layout }: PhotoGridProps) {
                     type="button"
                     onClick={() => step(1)}
                     aria-label="Következő kép"
-                    className="inline-flex size-11 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors hover:bg-white/20"
+                    className="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-slate-50 text-ink transition-colors hover:border-brand/40 hover:bg-white hover:text-brand"
                   >
                     <ChevronRight size={20} />
                   </button>

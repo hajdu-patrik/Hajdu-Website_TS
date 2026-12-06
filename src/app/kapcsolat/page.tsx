@@ -56,7 +56,7 @@ export default function KapcsolatPage() {
           size="md"
           eyebrow="Gyors online megkeresés"
           title="Ajánlatkérés és szakmai egyeztetés"
-          description="Adja meg a legfontosabb részleteket közműépítési projektjéről vagy a fagymentes kerti csap termékekről – ügyvezetőink közvetlenül válaszolnak."
+          description="Adja meg a legfontosabb részleteket közműépítési projektjéről vagy a fagymentes kerti csap termékekről, ügyvezetőink közvetlenül válaszolnak."
           className="mb-8"
         />
         <QuoteForm />
