@@ -9,19 +9,19 @@ type PageHeaderProps = Readonly<{
 /** The h1 and intro line at the top of every inner page. */
 export function PageHeader({ title, description }: PageHeaderProps) {
   return (
-    <header className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-      <h1 className="text-4xl font-black tracking-tight break-words text-ink uppercase sm:text-5xl md:text-6xl">
+    <header className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
+      <h1 className="text-3xl font-black tracking-tight text-ink uppercase sm:text-4xl md:text-5xl">
         {title}
       </h1>
-      {description ? <p className="lead mt-6">{description}</p> : null}
+      {description ? <p className="lead mt-4 sm:mt-5">{description}</p> : null}
     </header>
   );
 }
 
 const titleSizes = {
-  lg: "text-3xl sm:text-4xl",
-  md: "text-2xl sm:text-3xl",
-  sm: "text-xl sm:text-2xl",
+  lg: "text-2xl sm:text-3xl",
+  md: "text-xl sm:text-2xl",
+  sm: "text-lg sm:text-xl",
 } as const;
 
 type SectionHeadingProps = Readonly<{
@@ -51,10 +51,10 @@ export function SectionHeading({
   return (
     <div className={clsx(centered && "text-center", className)}>
       {eyebrow ? <p className="eyebrow mb-2">{eyebrow}</p> : null}
-      <Tag id={id} className={clsx("font-black tracking-tight break-words text-ink uppercase", titleSizes[size])}>
+      <Tag id={id} className={clsx("leading-tight font-black tracking-tight text-ink uppercase", titleSizes[size])}>
         {title}
       </Tag>
-      {description ? <p className={clsx("lead mt-4 max-w-3xl", centered && "mx-auto")}>{description}</p> : null}
+      {description ? <p className={clsx("lead mt-3 max-w-3xl", centered && "mx-auto")}>{description}</p> : null}
     </div>
   );
 }

@@ -27,7 +27,7 @@ function StatTile({ icon, label, value }: Readonly<{ icon: LucideIcon; label: st
       <IconBadge icon={icon} tone="solid" size="lg" />
       <div className="min-w-0 flex-1">
         <p className="label-caps">{label}</p>
-        <p className="text-base leading-tight font-black break-words text-ink sm:text-xl md:text-2xl">{value}</p>
+        <p className="text-base leading-tight font-black break-words text-ink sm:text-lg md:text-xl">{value}</p>
       </div>
     </div>
   );
@@ -37,7 +37,7 @@ function SubHeading({ id, children }: Readonly<{ id: string; children: ReactNode
   return (
     <h3
       id={id}
-      className="mb-4 flex items-center gap-3 text-xl font-black text-ink before:size-2 before:shrink-0 before:rounded-full before:bg-brand"
+      className="mb-4 flex items-center gap-3 text-lg font-black text-ink before:size-2 before:shrink-0 before:rounded-full before:bg-brand"
     >
       {children}
     </h3>
@@ -94,13 +94,13 @@ export default function PalyazatokPage() {
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row">
             <div className="space-y-2">
               <p className="eyebrow">Projekt címe</p>
-              <h2 id="project-title" className="text-2xl leading-tight font-black text-ink md:text-3xl">
+              <h2 id="project-title" className="text-xl leading-tight font-black text-ink md:text-2xl">
                 {grant.title}
               </h2>
             </div>
             <div className="shrink-0 space-y-1 md:text-right">
               <p className="label-caps">Kedvezményezett</p>
-              <p className="text-xl font-black text-ink-soft">{grant.beneficiary}</p>
+              <p className="text-lg font-black text-ink-soft">{grant.beneficiary}</p>
             </div>
           </div>
 

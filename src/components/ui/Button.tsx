@@ -11,7 +11,7 @@ const variantClasses = {
 const sizeClasses = {
   sm: "min-h-10 px-4 py-2 text-xs",
   md: "min-h-12 px-5 py-3 text-xs",
-  lg: "min-h-12 px-6 py-3.5 text-xs sm:min-h-13 sm:px-7 sm:text-sm",
+  lg: "min-h-12 px-5 py-3.5 text-xs sm:min-h-13 sm:px-7 sm:text-sm",
 } as const;
 
 type ButtonVariant = keyof typeof variantClasses | "icon";
@@ -44,7 +44,7 @@ function buttonClassName({
   }
 
   return clsx(
-    "inline-flex items-center justify-center gap-2 rounded-xl text-center font-black tracking-button uppercase transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60",
+    "inline-flex items-center justify-center gap-2 rounded-xl text-center font-black tracking-wider uppercase transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60 sm:tracking-button",
     variantClasses[variant],
     sizeClasses[size],
     fullWidth && "w-full",

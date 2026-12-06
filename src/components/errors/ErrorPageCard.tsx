@@ -58,13 +58,13 @@ export function ErrorPageCard({
         </div>
 
         <p className="label-caps relative mb-2">{label}</p>
-        <p className="relative mb-2 text-5xl leading-none font-black tracking-tight text-brand sm:text-6xl md:text-8xl">
+        <p className="relative mb-2 text-5xl leading-none font-black tracking-tight text-brand md:text-7xl">
           {code}
         </p>
-        <h1 id="error-page-title" className="relative mb-4 text-xl font-bold text-ink sm:text-2xl md:text-4xl">
+        <h1 id="error-page-title" className="relative mb-4 text-xl font-bold text-ink sm:text-2xl md:text-3xl">
           {title}
         </h1>
-        <p className="relative mx-auto max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base md:text-lg">
+        <p className="relative mx-auto max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
           {description}
         </p>
         {hint ? <p className="relative mx-auto mt-4 max-w-2xl text-sm text-ink-subtle">{hint}</p> : null}

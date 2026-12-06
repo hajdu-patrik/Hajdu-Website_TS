@@ -23,14 +23,14 @@ const managerLink =
 
 export function SiteFooter() {
   return (
-    <footer aria-labelledby="footer-heading" className="border-t border-line bg-white pt-12 pb-20 sm:pt-16 md:pb-8">
+    <footer aria-labelledby="footer-heading" className="border-t border-line bg-white pt-10 pb-6 sm:pt-14">
       <h2 id="footer-heading" className="sr-only">
         Lábléc és kapcsolati adatok
       </h2>
 
-      <Container className="grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-10 lg:grid-cols-4 lg:gap-12">
+      <Container className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-10 lg:grid-cols-4 lg:gap-12">
         <div className="mx-auto w-full max-w-sm space-y-6 text-center md:text-left">
-          <h3 className="text-2xl font-black tracking-tighter text-brand uppercase">{company.name}</h3>
+          <h3 className="text-xl font-black tracking-tighter text-brand uppercase">{company.name}</h3>
           <p className="text-sm leading-relaxed text-ink-muted">
             Megbízható közműépítési megoldások több mint két évtizede. Ivóvíz, csatorna és mélyépítés mesterfokon.
           </p>
@@ -109,32 +109,35 @@ export function SiteFooter() {
         </div>
       </Container>
 
-      <Container className="mt-12 md:mt-14">
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-xs text-ink-subtle md:flex-row md:pr-16">
+      <Container className="mt-10 md:mt-12">
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-line pt-5 text-xs text-ink-subtle md:flex-row md:pr-16">
           <p className="font-bold">
             &copy; {new Date().getFullYear()} {company.name}
           </p>
-          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          {/* On phones the links get their own centred row, so the floating scroll-to-top button never covers them. */}
+          <div className="flex flex-col items-center gap-x-4 sm:flex-row">
             <span>Készítette: {siteAuthor.name}</span>
-            <a
-              href={siteAuthor.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-8 items-center gap-1.5 font-semibold transition-colors hover:text-brand"
-            >
-              <Github size={14} aria-hidden="true" />
-              GitHub
-            </a>
-            <a
-              href={siteAuthor.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-8 items-center gap-1.5 font-semibold transition-colors hover:text-brand"
-            >
-              <Linkedin size={14} aria-hidden="true" />
-              LinkedIn
-            </a>
-          </p>
+            <span className="flex items-center gap-x-4">
+              <a
+                href={siteAuthor.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-8 items-center gap-1.5 font-semibold transition-colors hover:text-brand"
+              >
+                <Github size={14} aria-hidden="true" />
+                GitHub
+              </a>
+              <a
+                href={siteAuthor.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-8 items-center gap-1.5 font-semibold transition-colors hover:text-brand"
+              >
+                <Linkedin size={14} aria-hidden="true" />
+                LinkedIn
+              </a>
+            </span>
+          </div>
         </div>
       </Container>
 

@@ -130,7 +130,7 @@ export default function KapcsolatPage() {
               key={manager.email}
               className={clsx("card border-l-4 p-5", index === 0 ? "border-l-brand" : "border-l-line")}
             >
-              <h3 className="text-lg font-black text-ink">{manager.name}</h3>
+              <h3 className="text-base font-black text-ink sm:text-lg">{manager.name}</h3>
               <address className="mt-3 flex flex-col items-start gap-1 not-italic">
                 <a href={`mailto:${manager.email}`} className={contactLink}>
                   {manager.email}

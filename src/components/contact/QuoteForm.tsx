@@ -140,8 +140,8 @@ export function QuoteForm() {
         <div className="flex items-start gap-4">
           <CheckCircle2 size={28} className="shrink-0 text-emerald-700" aria-hidden="true" />
           <div className="space-y-3">
-            <h3 className="text-xl font-black text-ink">Köszönjük, megkaptuk megkeresését!</h3>
-            <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
+            <h3 className="text-lg font-black text-ink sm:text-xl">Köszönjük, megkaptuk megkeresését!</h3>
+            <p className="text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
               Ügyvezetőink hamarosan átnézik a részleteket, és a megadott elérhetőségen felveszik Önnel a kapcsolatot.
             </p>
             <Button variant="secondary" size="sm" onClick={() => setResult({ status: "idle" })}>

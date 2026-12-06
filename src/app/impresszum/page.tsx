@@ -40,7 +40,7 @@ const hostingRows: readonly InfoRow[] = [
 
 function InfoTable({ rows }: Readonly<{ rows: readonly InfoRow[] }>) {
   return (
-    <dl className="divide-y divide-slate-100 text-sm sm:text-base">
+    <dl className="divide-y divide-line text-sm sm:text-[0.9375rem]">
       {rows.map((row) => (
         <div key={row.label} className="grid grid-cols-1 gap-1 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-3 sm:gap-4">
           <dt className="font-semibold text-ink-subtle">{row.label}</dt>
@@ -87,7 +87,7 @@ export default function ImpresszumPage() {
 
         <Panel aria-labelledby="legal-notice-title">
           <SectionHeading id="legal-notice-title" size="sm" title="Szerzői jogok és adatvédelem" className="mb-4" />
-          <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
+          <p className="text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
             A weboldalon megjelenő minden szöveg, referenciafotó, grafikai elem és logó a {company.name} tulajdonát
             képezi, azok engedély nélküli másolása vagy kereskedelmi felhasználása tilos. A személyes adatok kezeléséről
             részletesen az{" "}

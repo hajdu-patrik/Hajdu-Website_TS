@@ -63,14 +63,14 @@ export function FeatureCard({
         <Title
           className={clsx(
             large
-              ? "text-lg leading-snug font-black text-ink sm:text-xl"
-              : "pt-1.5 text-sm leading-relaxed font-bold text-ink-soft sm:pt-1 sm:text-base",
+              ? "text-base leading-snug font-black text-ink sm:text-lg"
+              : "pt-1.5 text-sm leading-relaxed font-bold text-ink-soft sm:pt-1 sm:text-[0.9375rem]",
           )}
         >
           {title}
         </Title>
       </div>
-      {children ? <div className="mt-4 text-base leading-relaxed text-ink-muted">{children}</div> : null}
+      {children ? <div className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">{children}</div> : null}
     </Tag>
   );
 }
@@ -94,7 +94,7 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
       <IconBadge icon={icon} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="label-caps block">{label}</span>
-        <span className="mt-0.5 block text-sm font-bold break-words text-ink transition-colors group-hover:text-brand sm:text-base">
+        <span className="mt-0.5 block text-sm font-bold break-words text-ink transition-colors group-hover:text-brand">
           {value}
         </span>
       </span>
@@ -138,7 +138,7 @@ export function CheckList({ items, className }: CheckListProps) {
   return (
     <ul className={clsx("space-y-3", className)}>
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3 text-left text-sm leading-relaxed font-bold text-ink-soft sm:text-base">
+        <li key={item} className="flex items-start gap-3 text-left text-sm leading-relaxed font-bold text-ink-soft sm:text-[0.9375rem]">
           <span
             aria-hidden="true"
             className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand sm:mt-1"
@@ -160,7 +160,7 @@ type PanelProps = HTMLAttributes<HTMLElement> &
 /** The large white surface that groups one section of an inner page. */
 export function Panel({ as: Tag = "section", className, children, ...props }: PanelProps) {
   return (
-    <Tag className={clsx("rounded-3xl border border-line bg-white p-5 shadow-xs sm:p-7 md:p-9", className)} {...props}>
+    <Tag className={clsx("rounded-3xl border border-line bg-white p-5 shadow-xs sm:p-7 md:p-8", className)} {...props}>
       {children}
     </Tag>
   );

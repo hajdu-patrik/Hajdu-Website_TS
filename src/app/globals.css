@@ -55,6 +55,21 @@
 
   body {
     @apply bg-canvas text-ink;
+    overflow-wrap: break-word;
+  }
+
+  /* Headings wrap into even lines; long Hungarian compounds break instead of overflowing. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
   :focus-visible {
@@ -79,7 +94,7 @@
   }
 
   .lead {
-    @apply text-base leading-relaxed text-ink-muted sm:text-lg;
+    @apply text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base;
   }
 
   /* Radius scale used across the site: panel 3xl > card 2xl > control xl > status chip full. */

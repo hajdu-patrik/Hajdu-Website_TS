@@ -79,7 +79,7 @@ export default function TermekekPage() {
               eyebrow="Kizárólagos magyarországi forgalmazás"
               title="Eredeti amerikai Clayton Mark minőség, közműépítő szakmai háttérrel"
             />
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
               Több mint két évtizedes vízellátási kivitelezői tapasztalattal segítünk a megfelelő típus és beépítési
               mélység kiválasztásában, közvetlen ügyvezetői egyeztetéssel és gyors ajánlatadással.
             </p>
@@ -111,7 +111,7 @@ export default function TermekekPage() {
               <span className="inline-flex size-8 items-center justify-center rounded-full bg-brand text-sm font-black text-white tabular-nums">
                 {Number(item.step)}
               </span>
-              <h3 className="mt-4 text-lg font-black text-ink">{item.title}</h3>
+              <h3 className="mt-4 text-base font-black text-ink sm:text-lg">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.description}</p>
             </li>
           ))}

@@ -12,7 +12,7 @@ type CompanyShowcaseProps = Readonly<{
 
 export function CompanyShowcase({ id, title, companies, duration }: CompanyShowcaseProps) {
   return (
-    <section aria-labelledby={id} className="overflow-hidden border-y border-line bg-white py-12 sm:py-16">
+    <section aria-labelledby={id} className="overflow-hidden border-y border-line bg-white py-10 sm:py-12">
       <Container className="mb-6 sm:mb-8">
         <h2 id={id} className="eyebrow text-center sm:text-sm">
           {title}

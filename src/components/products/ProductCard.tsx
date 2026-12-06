@@ -41,7 +41,7 @@ export function ProductCard({ product, isLcp = false }: ProductCardProps) {
 
       <div className="flex grow flex-col px-2 pb-2 text-center sm:px-6 sm:pb-6">
         <p className="eyebrow">{product.kicker}</p>
-        <h2 id={titleId} className="mt-3 mb-4 text-2xl font-black tracking-tight text-ink uppercase sm:text-3xl">
+        <h2 id={titleId} className="mt-2 mb-3 text-xl leading-tight font-black tracking-tight text-ink uppercase sm:text-2xl">
           {product.title}
         </h2>
         <p className="lead mb-6 sm:mb-7">{product.description}</p>

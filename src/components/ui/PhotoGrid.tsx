@@ -155,7 +155,7 @@ export function PhotoGrid({ photos, layout }: PhotoGridProps) {
             <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-4 sm:px-6">
               <div className="min-w-0">
                 {activePhoto.category ? <p className="eyebrow">{activePhoto.category}</p> : null}
-                <p className="mt-1 line-clamp-2 text-base leading-snug font-black text-ink sm:text-xl">
+                <p className="mt-1 line-clamp-2 text-base leading-snug font-black text-ink sm:text-lg">
                   {activePhoto.title ?? activePhoto.alt}
                 </p>
               </div>

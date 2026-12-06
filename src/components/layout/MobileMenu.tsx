@@ -101,7 +101,7 @@ export function MobileMenu({ logo }: MobileMenuProps) {
                     href={item.href}
                     aria-current={isCurrent ? "page" : undefined}
                     className={clsx(
-                      "flex min-h-15 items-center justify-between gap-4 text-xl font-black tracking-tight transition-colors duration-200",
+                      "flex min-h-14 items-center justify-between gap-4 text-lg font-black tracking-tight transition-colors duration-200",
                       isCurrent ? "text-brand" : "text-ink hover:text-brand",
                     )}
                   >

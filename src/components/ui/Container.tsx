@@ -13,5 +13,5 @@ export function Container({ as: Tag = "div", className, ...props }: ContainerPro
 
 /** Content column with the vertical rhythm shared by every inner page. */
 export function PageShell({ className, ...props }: ContainerProps) {
-  return <Container className={clsx("pt-16 pb-20 sm:pt-24 sm:pb-28", className)} {...props} />;
+  return <Container className={clsx("pt-12 pb-14 sm:pt-20 sm:pb-20", className)} {...props} />;
 }

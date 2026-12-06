@@ -37,7 +37,7 @@ export default function AdatkezelesPage() {
       <div className="space-y-10 sm:space-y-12">
         <Panel aria-labelledby="controller-title">
           <SectionHeading id="controller-title" size="sm" title="1. Adatkezelő adatai" className="mb-4" />
-          <div className="space-y-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+          <div className="space-y-2 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
             <p>
               <strong className="text-ink">Adatkezelő:</strong> {company.legalName} ({company.name})
             </p>
@@ -66,7 +66,7 @@ export default function AdatkezelesPage() {
             title="2. Kapcsolatfelvétel és ajánlatkérés"
             className="mb-4"
           />
-          <div className="space-y-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          <div className="space-y-3 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
             <p>
               A{" "}
               <Link href="/kapcsolat#ajanlatkeres" className="link-inline">
@@ -95,7 +95,7 @@ export default function AdatkezelesPage() {
             title="3. Technikai működés, mérés és beágyazott térkép"
             className="mb-4"
           />
-          <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-ink-muted sm:text-base">
+          <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
             <li>
               <strong className="text-ink">Tárhely és üzemeltetés:</strong> a weboldalt a {company.hosting.name} (
               {company.hosting.address}) infrastruktúrája szolgálja ki.
@@ -115,7 +115,7 @@ export default function AdatkezelesPage() {
 
         <Panel aria-labelledby="rights-title">
           <SectionHeading id="rights-title" size="sm" title="4. Az Ön jogai és jogorvoslat" className="mb-4" />
-          <div className="space-y-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+          <div className="space-y-3 text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
             <p>
               Ön bármikor kérhet tájékoztatást a kezelt személyes adatairól, kérheti azok helyesbítését, törlését, az
               adatkezelés korlátozását, vagy visszavonhatja hozzájárulását a{" "}

@@ -37,14 +37,14 @@ export default function HomePage() {
       <CompanyShowcase id="suppliers-title" title="Főbb beszállítóink" companies={suppliers} duration={48} />
 
       <div className="bg-canvas">
-        <section id="referenciak" aria-labelledby="projects-title" className="py-16 sm:py-28">
+        <section id="referenciak" aria-labelledby="projects-title" className="py-14 sm:py-20">
           <Container>
             <SectionHeading
               id="projects-title"
               title="Legutóbbi projektek"
               description="Közműépítés, csatornázás és vízellátási munkáinkból adunk rövid betekintést."
               align="center"
-              className="mb-12 sm:mb-16"
+              className="mb-8 sm:mb-10"
             />
             <PhotoGrid photos={projectPhotos} layout="tiles" />
           </Container>

@@ -7,7 +7,7 @@ import { company } from "@/content/site";
 
 export function ContactCta() {
   return (
-    <section aria-labelledby="contact-cta-title" className="border-t border-line py-16 sm:py-28">
+    <section aria-labelledby="contact-cta-title" className="border-t border-line py-14 sm:py-20">
       <Container className="grid grid-cols-1 items-center gap-8 lg:grid-cols-3 lg:gap-10">
         <div className="space-y-6 lg:col-span-2">
           <SectionHeading
