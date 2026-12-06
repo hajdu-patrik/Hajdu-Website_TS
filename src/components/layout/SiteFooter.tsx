@@ -1,13 +1,13 @@
 import Link from "next/link";
 import clsx from "clsx";
-import { CodeXml, Mail, MapPin, Users } from "lucide-react";
+import { FileText, Mail, MapPin, ShieldCheck, Users } from "lucide-react";
 import type { ReactNode } from "react";
 import { Facebook, Github, Linkedin } from "@/components/icons/BrandIcons";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { OpeningHoursList } from "@/components/OpeningHours";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { company, managers, navItems, siteAuthor } from "@/content/site";
+import { company, legalNavItems, managers, navItems, siteAuthor } from "@/content/site";
 
 function ColumnTitle({ icon, children }: Readonly<{ icon: ReactNode; children: ReactNode }>) {
   return (
@@ -50,7 +50,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mx-auto w-full max-w-sm space-y-6 text-center md:text-left lg:pl-8">
+        <div className="mx-auto w-full max-w-sm space-y-6 text-center md:text-left lg:pl-6">
           <ColumnTitle icon={<MapPin size={14} />}>Telephelyünk</ColumnTitle>
           <address className="text-sm font-bold text-ink not-italic">
             {company.address.postalCode} {company.address.city}, <br /> {company.address.street}
@@ -58,7 +58,7 @@ export function SiteFooter() {
           <OpeningHoursList variant="compact" className="mx-auto w-full max-w-72 text-left md:mx-0" />
         </div>
 
-        <div className="mx-auto w-full max-w-sm space-y-6 text-center md:text-left lg:pl-12">
+        <div className="mx-auto w-full max-w-sm space-y-6 text-center md:text-left lg:pl-8">
           <ColumnTitle icon={<Users size={14} />}>Ügyvezetés</ColumnTitle>
           <ul className="mx-auto max-w-72 space-y-4 text-left md:mx-0">
             {managers.map((manager, index) => (
@@ -78,42 +78,67 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        <div className="mx-auto w-full max-w-sm space-y-6 text-center md:text-left">
-          <ColumnTitle icon={<CodeXml size={14} />}>Oldalkészítő</ColumnTitle>
-          <div className="flex flex-col items-center gap-3 md:items-start">
-            <Button
-              variant="dark"
-              size="sm"
-              href={siteAuthor.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full max-w-56 gap-3 md:justify-start"
-            >
-              <Github size={16} />
-              GitHub profil
-              <span className="sr-only"> ({siteAuthor.name})</span>
-            </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              href={siteAuthor.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full max-w-56 gap-3 md:justify-start"
-            >
-              <Linkedin size={16} />
-              LinkedIn profil
-              <span className="sr-only"> ({siteAuthor.name})</span>
-            </Button>
-          </div>
+        <div className="mx-auto w-full max-w-sm space-y-5 text-center md:text-left">
+          <ColumnTitle icon={<FileText size={14} />}>Cégadatok és jog</ColumnTitle>
+          <dl className="mx-auto max-w-72 space-y-2 text-left text-xs text-ink-muted md:mx-0">
+            <div className="flex justify-between gap-3 border-b border-slate-100 pb-1.5">
+              <dt>Adószám:</dt>
+              <dd className="font-mono font-bold text-ink">{company.taxNumber}</dd>
+            </div>
+            <div className="flex justify-between gap-3 border-b border-slate-100 pb-1.5">
+              <dt>Cégjegyzékszám:</dt>
+              <dd className="font-mono font-bold text-ink">{company.registrationNumber}</dd>
+            </div>
+          </dl>
+          <p className="mx-auto flex max-w-72 items-center gap-2 rounded-xl border border-line bg-slate-50 px-3 py-2 text-left text-xs font-bold text-ink-soft md:mx-0">
+            <ShieldCheck size={15} className="shrink-0 text-brand" aria-hidden="true" />
+            Fővárosi Vízművek &amp; FCSM minősített
+          </p>
+          <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 md:justify-start">
+            {legalNavItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-9 items-center text-xs font-bold text-ink-muted underline decoration-line underline-offset-4 transition-colors duration-200 hover:text-brand hover:decoration-brand"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
 
       <Container className="mt-14 md:mt-16">
         <div className="flex flex-col items-center justify-between gap-5 border-t border-slate-100 pt-8 text-xs font-bold tracking-button text-ink-subtle uppercase md:flex-row md:gap-4">
-          <p>
-            &copy; {new Date().getFullYear()} {company.name}
-          </p>
+          <div className="flex flex-col items-center gap-2 text-center md:items-start md:text-left">
+            <p>
+              &copy; {new Date().getFullYear()} {company.name}
+            </p>
+            <p className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold tracking-normal normal-case md:justify-start">
+              <span>Készítette: {siteAuthor.name}</span>
+              <span aria-hidden="true">·</span>
+              <a
+                href={siteAuthor.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 transition-colors hover:text-brand"
+              >
+                <Github size={13} aria-hidden="true" />
+                GitHub
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={siteAuthor.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 transition-colors hover:text-brand"
+              >
+                <Linkedin size={13} aria-hidden="true" />
+                LinkedIn
+              </a>
+            </p>
+          </div>
           <nav aria-label="Lábléc navigáció">
             <ul className="flex flex-wrap justify-center gap-x-5 sm:gap-x-6">
               {navItems.map((item) => (

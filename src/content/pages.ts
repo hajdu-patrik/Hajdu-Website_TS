@@ -20,23 +20,23 @@ export const homeTitle = `${company.name} | Fagymentes kerti csap és közműép
 export const pages = {
   home: {
     path: "/",
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-06",
     title: homeTitle,
     description: `A Hajdú Közmű Kft. ${company.foundingYear} óta végez közműépítést, ivóvíz- és csatornahálózat-kivitelezést Budapesten és környékén, és fagymentes kerti csapokat forgalmaz.`,
   },
   about: {
     path: "/rolunk",
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-06",
     title: "Rólunk és referenciáink",
     description:
       "A Hajdú Közmű Kft. (Hajdu Közmű) története, közműépítési és csatornázási referenciái, ivóvízellátási és mélyépítési tapasztalata Budapesten.",
   },
   products: {
     path: "/termekek",
-    updatedAt: "2026-11-26",
+    updatedAt: "2026-12-06",
     title: "Fagymentes kerti csap és kézi szivattyú",
     description:
-      "Fagymentes kerti csap és kézi szivattyú a Hajdú Közmű Kft. kínálatából. Termékinformáció és ajánlatkérés a hajdu.hu és a fagymenteskerticsap.hu kulcsszóra.",
+      "Amerikai Clayton Mark fagymentes kerti csap kizárólagos hazai forgalmazótól és masszív kézi szivattyú egész éves kültéri vízvételhez. Kérjen gyors ajánlatot!",
   },
   grants: {
     path: "/palyazatok",
@@ -54,9 +54,23 @@ export const pages = {
   },
   contact: {
     path: "/kapcsolat",
-    updatedAt: "2026-11-26",
-    title: "Kapcsolat és elérhetőségek",
+    updatedAt: "2026-12-06",
+    title: "Kapcsolat és ajánlatkérés",
     description:
-      "Lépjen kapcsolatba a Hajdú Közmű Kft. csapatával. Telephely, ügyvezetői elérhetőségek, nyitvatartás és Google térkép egy helyen.",
+      "Lépjen kapcsolatba a Hajdú Közmű Kft. csapatával: online ajánlatkérő űrlap, ügyvezetői elérhetőségek, élő nyitvatartás és telephely térkép Budapesten.",
+  },
+  imprint: {
+    path: "/impresszum",
+    updatedAt: "2026-12-06",
+    title: "Impresszum",
+    description:
+      "A Hajdú Közmű Kft. hivatalos cégadatai, cégjegyzékszáma, adószáma, székhelye és a weboldal tárhelyszolgáltatójának adatai.",
+  },
+  privacy: {
+    path: "/adatkezeles",
+    updatedAt: "2026-12-06",
+    title: "Adatkezelési tájékoztató",
+    description:
+      "A hajdu.hu adatkezelési tájékoztatója: kapcsolatfelvételi és ajánlatkérési adatok kezelése, Google Térkép betöltés és GDPR szerinti jogok.",
   },
 } as const satisfies Record<string, PageContent>;

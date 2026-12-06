@@ -3,7 +3,6 @@ import {
   Construction,
   Droplets,
   Factory,
-  Flame,
   Gauge,
   House,
   Mountain,
@@ -22,37 +21,74 @@ import {
 
 export type Activity = Readonly<{ text: string; icon: LucideIcon }>;
 
-/** Areas of work listed on the "Rólunk" page, in display order. */
-export const activities: readonly Activity[] = [
-  { text: "Ivóvíz- és tűzi vezetékek tervezése, kivitelezése, fenntartása.", icon: Droplets },
-  { text: "Tűzi vízvezetékek tervezése, kivitelezése, fenntartása.", icon: Flame },
+export type ActivityGroup = Readonly<{
+  id: string;
+  eyebrow: string;
+  title: string;
+  items: readonly Activity[];
+}>;
+
+/** Thematic areas of work shown on the "Rólunk" page. */
+export const activityGroups: readonly ActivityGroup[] = [
   {
-    text: "Szennyvízcsatorna hálózatok tervezése (gravitációs, nyomott), kivitelezése, fenntartása.",
-    icon: Waves,
-  },
-  { text: "Vizes árkok, vízmosások, patakmedrek rendezése, átépítése, fenntartása.", icon: Mountain },
-  { text: "Gabion és Reno rendszerek kiépítése (gátak, támfalak).", icon: Shield },
-  { text: "Nyomásfokozó gépházak rekonstrukciója, építése.", icon: Gauge },
-  { text: "Víztározó medencék rekonstrukciója, építése.", icon: Warehouse },
-  { text: "Víztornyok rekonstrukciója, építése.", icon: TowerControl },
-  { text: "Szennyvízátemelő gépházak rekonstrukciója, építése.", icon: Factory },
-  { text: "Szennyvíztelepek rekonstrukciója, építése.", icon: Construction },
-  {
-    text: "Víz- és szennyvízátemelők, valamint hálózatok karbantartása, javítása, üzemeltetése.",
-    icon: Wrench,
-  },
-  { text: "Aszfalt- és térburkolatú utak építése.", icon: Route },
-  { text: "Hidakon végzett csővezeték-rekonstrukciós munkák.", icon: Workflow },
-  { text: "Hidak, felüljárók felújítása, építése.", icon: Construction },
-  { text: "Tűzvédelmi szerelvények felülvizsgálata, dokumentálása.", icon: ShieldCheck },
-  { text: "Lakás- és locsolási célú mellékvízmérő szerelések.", icon: House },
-  { text: "Regisztrált szerelőként víz- és csatornabekötés kivitelezése.", icon: PlugZap },
-  {
-    text: "Csapadékcsatorna hálózatok tervezése (nyílt és zárt rendszerű kialakításban), kivitelezése, fenntartása.",
-    icon: CloudRain,
+    id: "vizellatas",
+    eyebrow: "Ivóvíz és tűzvédelem",
+    title: "Ivóvíz- és tűzivíz-hálózatok",
+    items: [
+      { text: "Ivóvíz- és tűzivíz-vezetékek tervezése, kivitelezése, fenntartása.", icon: Droplets },
+      { text: "Nyomásfokozó gépházak rekonstrukciója, építése.", icon: Gauge },
+      { text: "Víztározó medencék és víztornyok rekonstrukciója, építése.", icon: Warehouse },
+      { text: "Víztornyok gépészeti és csőhálózati felújítása.", icon: TowerControl },
+      { text: "Tűzvédelmi szerelvények felülvizsgálata, dokumentálása.", icon: ShieldCheck },
+      { text: "Lakás- és locsolási célú mellékvízmérő szerelések.", icon: House },
+    ],
   },
   {
-    text: "Stratégiailag fontos létesítmények területén végzett munkák (erőművek, nemzetközi repülőtér, gyógyszeripar, információs hivatal).",
-    icon: Plane,
+    id: "csatornazas",
+    eyebrow: "Szennyvíz és csapadékvíz",
+    title: "Csatornázás és vízelvezetés",
+    items: [
+      {
+        text: "Szennyvízcsatorna hálózatok tervezése (gravitációs, nyomott), kivitelezése, fenntartása.",
+        icon: Waves,
+      },
+      {
+        text: "Csapadékcsatorna hálózatok tervezése (nyílt és zárt rendszerű kialakításban), kivitelezése, fenntartása.",
+        icon: CloudRain,
+      },
+      { text: "Szennyvízátemelő gépházak rekonstrukciója, építése.", icon: Factory },
+      { text: "Szennyvíztelepek rekonstrukciója, építése.", icon: Construction },
+      { text: "Vizes árkok, vízmosások, patakmedrek rendezése, átépítése, fenntartása.", icon: Mountain },
+      { text: "Regisztrált szerelőként víz- és csatornabekötés kivitelezése.", icon: PlugZap },
+    ],
+  },
+  {
+    id: "mutargyak-melyepites",
+    eyebrow: "Mélyépítés és szerkezetek",
+    title: "Műtárgyak, hidak és burkolatok",
+    items: [
+      { text: "Gabion és Reno rendszerek kiépítése (gátak, támfalak).", icon: Shield },
+      { text: "Hidakon végzett csővezeték-rekonstrukciós munkák.", icon: Workflow },
+      { text: "Hidak, felüljárók felújítása, építése.", icon: Construction },
+      { text: "Aszfalt- és térburkolatú utak építése és helyreállítása.", icon: Route },
+    ],
+  },
+  {
+    id: "uzemeltetes-specialis",
+    eyebrow: "Karbantartás és kiemelt helyszínek",
+    title: "Üzemeltetés és speciális létesítmények",
+    items: [
+      {
+        text: "Víz- és szennyvízátemelők, valamint hálózatok karbantartása, javítása, üzemeltetése.",
+        icon: Wrench,
+      },
+      {
+        text: "Stratégiailag fontos létesítmények területén végzett munkák (erőművek, nemzetközi repülőtér, gyógyszeripar, információs hivatal).",
+        icon: Plane,
+      },
+    ],
   },
 ];
+
+/** Flat list kept in sync with `activityGroups` for llms.txt and search summaries. */
+export const activities: readonly Activity[] = activityGroups.flatMap((group) => group.items);

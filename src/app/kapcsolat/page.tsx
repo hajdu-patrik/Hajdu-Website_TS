@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Clock3, Mail, MapPin, Phone, SquareArrowOutUpRight } from "lucide-react";
 import clsx from "clsx";
+import { CopyButton } from "@/components/contact/CopyButton";
 import { MapEmbed } from "@/components/contact/MapEmbed";
+import { OpeningStatusBadge } from "@/components/contact/OpeningStatusBadge";
+import { QuoteForm } from "@/components/contact/QuoteForm";
 import { OpeningHoursList } from "@/components/OpeningHours";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/Button";
@@ -18,7 +21,13 @@ export const metadata: Metadata = createPageMetadata({
   title,
   description,
   path,
-  keywords: ["Hajdú Közmű Kft kapcsolat", "Hajdu kozmu kapcsolat", "Csikós utca 13-15", "közműépítés elérhetőség"],
+  keywords: [
+    "Hajdú Közmű Kft kapcsolat",
+    "Hajdu kozmu kapcsolat",
+    "Csikós utca 13-15",
+    "közműépítés ajánlatkérés",
+    "fagymentes kerti csap ajánlatkérés",
+  ],
 });
 
 const contactLink =
@@ -37,30 +46,57 @@ export default function KapcsolatPage() {
           page: { mainEntity: { "@id": organizationId } },
         })}
       />
-      <PageHeader title="Kapcsolat" description="Elérhetőségeink, nyitvatartás és telephelyünk térképpel." />
+      <PageHeader
+        title="Kapcsolat"
+        description="Online ajánlatkérés, közvetlen ügyvezetői elérhetőségek, nyitvatartás és telephelyünk térképpel."
+      />
+
+      <Panel id="ajanlatkeres" aria-labelledby="quote-form-title" className="mb-10 sm:mb-12">
+        <SectionHeading
+          id="quote-form-title"
+          size="md"
+          eyebrow="Gyors online megkeresés"
+          title="Ajánlatkérés és szakmai egyeztetés"
+          description="Adja meg a legfontosabb részleteket közműépítési projektjéről vagy a fagymentes kerti csap termékekről – ügyvezetőink közvetlenül válaszolnak."
+          className="mb-8"
+        />
+        <QuoteForm />
+      </Panel>
 
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-3">
         <Panel aria-labelledby="main-contacts-title">
           <SectionHeading id="main-contacts-title" size="sm" title="Fő elérhetőségek" />
           <address className="mt-6 not-italic">
             <ul className="space-y-4">
-              <li>
-                <ContactItem icon={Mail} label="E-mail" value={company.email} href={`mailto:${company.email}`} />
+              <li className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <ContactItem icon={Mail} label="E-mail" value={company.email} href={`mailto:${company.email}`} />
+                </div>
+                <CopyButton value={company.email} label="E-mail-cím" />
               </li>
-              <li>
-                <ContactItem icon={Phone} label="Telefon" value={company.phone.display} href={company.phone.href} />
+              <li className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <ContactItem icon={Phone} label="Telefon" value={company.phone.display} href={company.phone.href} />
+                </div>
+                <CopyButton value={company.phone.display} label="Telefonszám" />
               </li>
-              <li>
-                <ContactItem icon={MapPin} label="Telephely" value={company.address.full} />
+              <li className="flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <ContactItem icon={MapPin} label="Telephely" value={company.address.full} />
+                </div>
+                <CopyButton value={company.address.full} label="Telephely címe" />
               </li>
             </ul>
           </address>
 
           <div className="mt-8 rounded-2xl border border-line bg-white/85 p-5 shadow-sm">
-            <h3 className="label-caps flex items-center gap-2">
-              <Clock3 size={14} className="text-brand" />
-              Nyitvatartás
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="label-caps flex items-center gap-2">
+                <Clock3 size={14} className="text-brand" />
+                Nyitvatartás
+              </h3>
+              <OpeningStatusBadge />
+            </div>
             <OpeningHoursList className="mt-4" />
           </div>
         </Panel>

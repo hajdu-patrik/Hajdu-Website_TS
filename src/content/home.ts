@@ -1,6 +1,35 @@
-import { yearsOfExperience } from "@/content/site";
+import { company, yearsOfExperience } from "@/content/site";
 
 export type CompanyLink = Readonly<{ name: string; url: string }>;
+
+export type TrustMetric = Readonly<{
+  value: string;
+  label: string;
+  detail: string;
+}>;
+
+export const trustMetrics: readonly TrustMetric[] = [
+  {
+    value: `${yearsOfExperience}+ év`,
+    label: `${company.foundingYear} óta a piacon`,
+    detail: "Folyamatos közmű- és mélyépítési tapasztalat",
+  },
+  {
+    value: "Minősített",
+    label: "Fővárosi Vízművek & FCSM",
+    detail: "Regisztrált, minősített kivitelező partner",
+  },
+  {
+    value: "10+ év",
+    label: "Liszt Ferenc Repülőtér",
+    detail: "Folyamatos vízhálózati hibajavítás",
+  },
+  {
+    value: "Kizárólagos",
+    label: "Clayton Mark forgalmazás",
+    detail: "Amerikai fagymentes kerti csapok itthon",
+  },
+];
 
 export const advantages: readonly string[] = [
   `Több mint ${yearsOfExperience} év tapasztalat közműépítésben, vízellátásban és csatornázásban.`,

@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import clsx from "clsx";
+import { MapPin, SquareArrowOutUpRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { company } from "@/content/site";
 
 type MapEmbedProps = Readonly<{
   title: string;
@@ -11,37 +14,47 @@ type MapEmbedProps = Readonly<{
 }>;
 
 /**
- * Embeds the map only once it is close to the viewport. A plain `loading="lazy"` iframe starts early on
- * phones (the browser's lazy-load margin is large), and the Google Maps scripts then compete with the
- * page's own content for bandwidth. The "open in maps" button next to it works without JavaScript.
+ * Click-to-load Google Maps embed: avoids sending visitor data to Google or downloading map
+ * scripts until the visitor explicitly asks to view the interactive map.
  */
 export function MapEmbed({ title, src, className }: MapEmbedProps) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [isNear, setIsNear] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
-    const box = boxRef.current;
-    if (!box) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setIsNear(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "200px" },
+  if (loaded) {
+    return (
+      <div className={clsx("bg-slate-100", className)}>
+        <iframe title={title} src={src} referrerPolicy="no-referrer-when-downgrade" className="block size-full" />
+      </div>
     );
-
-    observer.observe(box);
-    return () => observer.disconnect();
-  }, []);
+  }
 
   return (
-    <div ref={boxRef} className={clsx("bg-slate-100", className)}>
-      {isNear ? (
-        <iframe title={title} src={src} referrerPolicy="no-referrer-when-downgrade" className="block size-full" />
-      ) : null}
+    <div
+      className={clsx(
+        "grid-pattern relative flex flex-col items-center justify-center bg-slate-50 px-6 py-8 text-center",
+        className,
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="mb-4 inline-flex size-14 items-center justify-center rounded-2xl border border-brand/20 bg-white text-brand shadow-sm"
+      >
+        <MapPin size={26} />
+      </span>
+      <p className="text-base font-black text-ink sm:text-lg">{company.address.full}</p>
+      <p className="mt-2 max-w-md text-xs leading-relaxed text-ink-muted sm:text-sm">
+        Adatvédelmi okokból a Google Térkép csak kattintásra töltődik be. A betöltéssel a Google adatkezelési
+        feltételei lépnek érvénybe.
+      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <Button size="sm" onClick={() => setLoaded(true)}>
+          Interaktív térkép betöltése
+        </Button>
+        <Button variant="secondary" size="sm" href={company.mapUrl} target="_blank" rel="noopener noreferrer">
+          Megnyitás új lapon
+          <SquareArrowOutUpRight size={13} />
+        </Button>
+      </div>
     </div>
   );
 }

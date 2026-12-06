@@ -5,7 +5,7 @@ import { PageShell } from "@/components/ui/Container";
 import { PageHeader, SectionHeading } from "@/components/ui/Heading";
 import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { accentAt } from "@/components/ui/accents";
-import { activities, type Activity } from "@/content/activities";
+import { activityGroups, type ActivityGroup } from "@/content/activities";
 import { aboutPhotos, type Photo } from "@/content/media";
 import { pages } from "@/content/pages";
 import { createPageJsonLd, createPageMetadata, ogImages, organizationId, siteName } from "@/lib/seo";
@@ -23,13 +23,21 @@ export const metadata: Metadata = createPageMetadata({
   keywords: ["Hajdú Közmű Kft rólunk", "Hajdu közmű referencia", "közműépítés referencia", "csatornázás referenciák"],
 });
 
-function ActivityGrid({ items }: Readonly<{ items: readonly Activity[] }>) {
+function ActivityGroupSection({ group, offset }: Readonly<{ group: ActivityGroup; offset: number }>) {
   return (
-    <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {items.map((item, index) => (
-        <FeatureCard key={item.text} as="li" icon={item.icon} accent={accentAt(index)} title={item.text} />
-      ))}
-    </ul>
+    <section aria-labelledby={`${group.id}-title`} className="mt-10 first:mt-0 sm:mt-12">
+      <div className="mb-5">
+        <p className="eyebrow">{group.eyebrow}</p>
+        <h3 id={`${group.id}-title`} className="mt-1 text-xl font-black tracking-tight text-ink uppercase sm:text-2xl">
+          {group.title}
+        </h3>
+      </div>
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {group.items.map((item, index) => (
+          <FeatureCard key={item.text} as="li" icon={item.icon} accent={accentAt(offset + index)} title={item.text} />
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -43,6 +51,9 @@ function GalleryPanel({ id, title, photos }: Readonly<{ id: string; title: strin
 }
 
 export default function RolunkPage() {
+  const firstHalf = activityGroups.slice(0, 2);
+  const secondHalf = activityGroups.slice(2);
+
   return (
     <PageShell>
       <JsonLd
@@ -64,19 +75,19 @@ export default function RolunkPage() {
         <SectionHeading
           id="activities-title"
           title="Tevékenységi körünk"
-          description="A legfontosabb szakterületeinket és referenciaképeinket egy áttekinthető, blokkos szerkezetben mutatjuk be."
+          description="Szakterületeinket négy fő műszaki területre bontva mutatjuk be, referenciafotókkal kiegészítve."
           className="mb-10"
         />
-        <ActivityGrid items={activities.slice(0, 9)} />
+
+        {firstHalf.map((group, idx) => (
+          <ActivityGroupSection key={group.id} group={group} offset={idx * 2} />
+        ))}
 
         <GalleryPanel id="gallery-title" title="Fotóválogatás munkáinkról" photos={aboutPhotos.slice(0, 3)} />
 
-        <div className="mt-10 sm:mt-12">
-          <h3 className="mb-6 text-lg font-black tracking-widest text-ink-subtle uppercase sm:text-xl">
-            További szakterületeink
-          </h3>
-          <ActivityGrid items={activities.slice(9)} />
-        </div>
+        {secondHalf.map((group, idx) => (
+          <ActivityGroupSection key={group.id} group={group} offset={(idx + 2) * 2} />
+        ))}
 
         <GalleryPanel id="more-gallery-title" title="További referenciaképek" photos={aboutPhotos.slice(3)} />
       </section>

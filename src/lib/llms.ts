@@ -27,6 +27,8 @@ const link = (label: string, path: string, note?: string) =>
 const hoursLines = openingHours.map((entry) => `- ${entry.label}: ${entry.hours}`);
 
 const contactLines = [
+  `- Teljes cégnév: ${company.legalName}`,
+  `- Cégjegyzékszám: ${company.registrationNumber}, Adószám: ${company.taxNumber}`,
   `- Cím: ${company.address.full}`,
   `- Telefon: ${company.phone.display}`,
   `- E-mail: ${company.email}`,
@@ -52,6 +54,8 @@ const pageLinks = [
   link(pages.grants.title, pages.grants.path, pages.grants.description),
   link(pages.faq.title, pages.faq.path, pages.faq.description),
   link(pages.contact.title, pages.contact.path, pages.contact.description),
+  link(pages.imprint.title, pages.imprint.path, pages.imprint.description),
+  link(pages.privacy.title, pages.privacy.path, pages.privacy.description),
 ];
 
 /** /llms.txt: the short index with links to the detailed pages. */

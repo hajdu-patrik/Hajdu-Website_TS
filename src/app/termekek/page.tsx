@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { Award, CircleQuestionMark, Snowflake } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { FeatureCard, IconBadge, Panel } from "@/components/ui/Card";
 import { PageShell } from "@/components/ui/Container";
-import { PageHeader } from "@/components/ui/Heading";
+import { PageHeader, SectionHeading } from "@/components/ui/Heading";
+import { accentAt } from "@/components/ui/accents";
 import { pages } from "@/content/pages";
-import { products } from "@/content/products";
+import { frostFreeSteps, productFaqs, products } from "@/content/products";
 import { absoluteUrl, createPageJsonLd, createPageMetadata, ogImages, siteName } from "@/lib/seo";
 
 const { title, description, path } = pages.products;
@@ -15,9 +18,11 @@ export const metadata: Metadata = createPageMetadata({
   path,
   ogImage: ogImages.products,
   keywords: [
-    "fagymentes kerti csap ár nélkül",
+    "Clayton Mark fagymentes kerti csap",
+    "fagymentes kerti csap",
+    "téli kerti csap",
+    "fagyálló kerti csap",
     "fagymentes kerti csap ajánlatkérés",
-    "hajdu.hu termékek",
     "fagymenteskerticsap.hu",
     "kézi szivattyú",
   ],
@@ -46,6 +51,7 @@ const jsonLd = createPageJsonLd({
       "@type": "Product",
       "@id": `${absoluteUrl(path)}#${product.id}`,
       name: product.title,
+      ...(product.brand ? { brand: { "@type": "Brand", name: "Clayton Mark" } } : {}),
       description: product.description,
       image: absoluteUrl(product.image),
       url: `${absoluteUrl(path)}#${product.id}`,
@@ -60,13 +66,77 @@ export default function TermekekPage() {
       <JsonLd data={jsonLd} />
       <PageHeader
         title="Termékeink"
-        description="Prémium minőségű alkatrészek és berendezések a vízellátás szolgálatában."
+        description="Kizárólagos hazai forgalmazóként kínáljuk az amerikai Clayton Mark egész évben használható fagymentes kerti csapjait és megbízható manuális kézi szivattyúkat."
       />
+
+      <Panel aria-labelledby="exclusive-banner-title" className="mb-10 sm:mb-12">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <IconBadge icon={Award} tone="solid" size="lg" />
+          <div>
+            <p className="eyebrow">Kizárólagos magyarországi forgalmazás</p>
+            <h2 id="exclusive-banner-title" className="mt-1 text-xl font-black text-ink sm:text-2xl">
+              Eredeti amerikai Clayton Mark minőség, közműépítő szakmai háttérrel
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
+              Több mint két évtizedes vízellátási kivitelezői tapasztalattal segítünk a megfelelő típus és beépítési
+              mélység kiválasztásában – közvetlen ügyvezetői egyeztetéssel, gyors ajánlatadással.
+            </p>
+          </div>
+        </div>
+      </Panel>
+
       <div className="product-grid grid grid-cols-1 gap-8 lg:grid-cols-2 xl:gap-12">
         {products.map((product, index) => (
           <ProductCard key={product.id} product={product} isLcp={index === 0} />
         ))}
       </div>
+
+      <Panel aria-labelledby="how-it-works-title" className="mt-12 sm:mt-16">
+        <div className="mb-8 flex items-start gap-4">
+          <IconBadge icon={Snowflake} accent="cyan" size="md" />
+          <SectionHeading
+            id="how-it-works-title"
+            size="md"
+            eyebrow="Működési elv"
+            title="Hogyan marad fagymentes a csap télen is?"
+            description="A titok a fagyhatár alatti szelep és az automatikus leürülés kombinációja – nincs felszíni víz, ami megfagyhatna."
+          />
+        </div>
+
+        <ol className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {frostFreeSteps.map((item) => (
+            <li key={item.step} className="rounded-3xl border border-line bg-white/90 p-6 shadow-sm">
+              <span className="font-mono text-xs font-black tracking-eyebrow text-brand">{item.step}</span>
+              <h3 className="mt-2 text-lg font-black text-ink">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.description}</p>
+            </li>
+          ))}
+        </ol>
+      </Panel>
+
+      <section aria-labelledby="product-faq-title" className="mt-12 sm:mt-16">
+        <SectionHeading
+          id="product-faq-title"
+          size="md"
+          eyebrow="Vásárlói tudnivalók"
+          title="Gyakori kérdések a termékekről"
+          className="mb-8"
+        />
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {productFaqs.map((item, index) => (
+            <FeatureCard
+              key={item.question}
+              icon={CircleQuestionMark}
+              accent={accentAt(index)}
+              title={item.question}
+              titleAs="h3"
+              size="lg"
+            >
+              <p>{item.answer}</p>
+            </FeatureCard>
+          ))}
+        </div>
+      </section>
     </PageShell>
   );
 }

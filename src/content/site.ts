@@ -2,6 +2,10 @@ export const siteUrl = "https://hajdu.hu";
 
 export const company = {
   name: "Hajdú Közmű Kft.",
+  legalName: "Hajdú Közmű Közműépítő Korlátolt Felelősségű Társaság",
+  registrationNumber: "01-09-733078",
+  taxNumber: "13395832-2-41",
+  registryCourt: "Fővárosi Törvényszék Cégbírósága",
   foundingYear: 2004,
   email: "hajdu@hajdu.hu",
   phone: { display: "+36 20 929 4317", href: "tel:+36209294317", e164: "+36209294317" },
@@ -16,6 +20,11 @@ export const company = {
   facebookUrl: "https://www.facebook.com/p/Hajdú-Közmű-Kft-100063708745631",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=1033+Budapest,+Csik%C3%B3s+u.+13-15",
   mapEmbedUrl: "https://www.google.com/maps?q=1033+Budapest,+Csik%C3%B3s+u.+13-15&output=embed",
+  hosting: {
+    name: "Vercel Inc.",
+    address: "440 N Barranca Ave #4133, Covina, CA 91723, USA",
+    url: "https://vercel.com",
+  },
 } as const;
 
 /** Whole years completed in every month of the build year, so "több mint N év" stays true until the next deploy. */
@@ -74,5 +83,11 @@ export const navItems: readonly NavItem[] = [
   { label: "Pályázatok", href: "/palyazatok" },
   { label: "GYIK", href: "/gyakori-kerdesek" },
   { label: "Kapcsolat", href: "/kapcsolat" },
+];
+
+/** Legal pages linked from the footer and contact form. */
+export const legalNavItems: readonly NavItem[] = [
+  { label: "Impresszum", href: "/impresszum" },
+  { label: "Adatkezelési tájékoztató", href: "/adatkezeles" },
 ];
 
