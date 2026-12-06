@@ -232,7 +232,7 @@ export function QuoteForm() {
             name="phone"
             type="tel"
             autoComplete="tel"
-            placeholder="+36 20 ..."
+            placeholder="Pl. +36 20 123 4567"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
             className={fieldClass}

@@ -72,13 +72,13 @@ export function OpeningStatusBadge() {
       className={clsx(
         "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold",
         status.isOpen
-          ? "border-teal-500/30 bg-teal-500/10 text-teal-700"
-          : "border-line bg-slate-100 text-ink-subtle",
+          ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-700"
+          : "border-red-500/35 bg-red-500/10 text-red-700",
       )}
     >
       <span
         aria-hidden="true"
-        className={clsx("size-2 rounded-full", status.isOpen ? "bg-teal-500" : "bg-slate-400")}
+        className={clsx("size-2 rounded-full", status.isOpen ? "bg-emerald-500" : "bg-red-500")}
       />
       {status.label}
     </span>

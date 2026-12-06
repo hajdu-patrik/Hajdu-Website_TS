@@ -68,23 +68,31 @@ export default function KapcsolatPage() {
           <SectionHeading id="main-contacts-title" size="sm" title="Fő elérhetőségek" />
           <address className="mt-6 not-italic">
             <ul className="space-y-4">
-              <li className="flex items-center gap-2">
-                <div className="min-w-0 flex-1">
-                  <ContactItem icon={Mail} label="E-mail" value={company.email} href={`mailto:${company.email}`} />
-                </div>
-                <CopyButton value={company.email} label="E-mail-cím" />
+              <li>
+                <ContactItem
+                  icon={Mail}
+                  label="E-mail"
+                  value={company.email}
+                  href={`mailto:${company.email}`}
+                  action={<CopyButton value={company.email} label="E-mail-cím" />}
+                />
               </li>
-              <li className="flex items-center gap-2">
-                <div className="min-w-0 flex-1">
-                  <ContactItem icon={Phone} label="Telefon" value={company.phone.display} href={company.phone.href} />
-                </div>
-                <CopyButton value={company.phone.display} label="Telefonszám" />
+              <li>
+                <ContactItem
+                  icon={Phone}
+                  label="Telefon"
+                  value={company.phone.display}
+                  href={company.phone.href}
+                  action={<CopyButton value={company.phone.display} label="Telefonszám" />}
+                />
               </li>
-              <li className="flex items-center gap-2">
-                <div className="min-w-0 flex-1">
-                  <ContactItem icon={MapPin} label="Telephely" value={company.address.full} />
-                </div>
-                <CopyButton value={company.address.full} label="Telephely címe" />
+              <li>
+                <ContactItem
+                  icon={MapPin}
+                  label="Telephely"
+                  value={company.address.full}
+                  action={<CopyButton value={company.address.full} label="Telephely címe" />}
+                />
               </li>
             </ul>
           </address>

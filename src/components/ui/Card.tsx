@@ -94,14 +94,16 @@ type ContactItemProps = Readonly<{
   label: string;
   value: ReactNode;
   href?: string;
+  /** Optional trailing control (e.g. a copy button) rendered inside the card, outside any anchor. */
+  action?: ReactNode;
 }>;
 
-/** An icon, a small caps label and a value; a link card when `href` is given. */
-export function ContactItem({ icon, label, value, href }: ContactItemProps) {
-  const content = (
+/** An icon, a small caps label and a value; full-width card with optional trailing action button. */
+export function ContactItem({ icon, label, value, href, action }: ContactItemProps) {
+  const inner = (
     <>
       <IconBadge icon={icon} size="sm" />
-      <span className="min-w-0">
+      <span className="min-w-0 flex-1">
         <span className="label-caps block">{label}</span>
         <span className="mt-1 block text-sm font-bold break-words text-ink transition-colors group-hover:text-brand">
           {value}
@@ -109,22 +111,45 @@ export function ContactItem({ icon, label, value, href }: ContactItemProps) {
       </span>
     </>
   );
-  const base = "flex items-start gap-4 rounded-2xl border border-line bg-white/80 px-5 py-4 shadow-sm";
+
+  const cardBase =
+    "flex w-full items-center gap-3 rounded-2xl border border-line bg-white/80 px-5 py-4 shadow-sm";
 
   if (!href) {
-    return <div className={base}>{content}</div>;
+    return (
+      <div className={cardBase}>
+        <div className="flex min-w-0 flex-1 items-start gap-4">{inner}</div>
+        {action ? <div className="shrink-0">{action}</div> : null}
+      </div>
+    );
+  }
+
+  if (!action) {
+    return (
+      <a
+        href={href}
+        className={clsx(
+          cardBase,
+          "group items-start gap-4 transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-white hover:shadow-md",
+        )}
+      >
+        {inner}
+      </a>
+    );
   }
 
   return (
-    <a
-      href={href}
+    <div
       className={clsx(
-        base,
-        "group transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-white hover:shadow-md",
+        cardBase,
+        "transition duration-200 hover:-translate-y-0.5 hover:border-brand/35 hover:bg-white hover:shadow-md",
       )}
     >
-      {content}
-    </a>
+      <a href={href} className="group flex min-w-0 flex-1 items-start gap-4">
+        {inner}
+      </a>
+      <div className="shrink-0">{action}</div>
+    </div>
   );
 }
 
