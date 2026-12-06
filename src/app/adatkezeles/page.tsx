@@ -106,10 +106,9 @@ export default function AdatkezelesPage() {
               sütik (cookie-k) elhelyezése nélküli mérésére. Marketing- vagy nyomkövető sütiket nem alkalmazunk.
             </li>
             <li>
-              <strong className="text-ink">Google Térkép (kattintásra töltődik be):</strong> a Kapcsolat oldalon
-              elhelyezett Google Térkép alapértelmezés szerint nem töltődik be automatikusan. Kizárólag az{" "}
-              <em>„Interaktív térkép betöltése”</em> gombra kattintva létesít kapcsolatot a böngésző a Google LLC
-              szervereivel.
+              <strong className="text-ink">Beágyazott Google Térkép:</strong> a Kapcsolat oldalon telephelyünk könnyebb
+              megtalálása érdekében Google Térkép beágyazást jelenítünk meg, amelynek betöltésekor a böngésző technikai
+              adatokat (pl. IP-cím) továbbíthat a Google LLC felé.
             </li>
           </ul>
         </Panel>
