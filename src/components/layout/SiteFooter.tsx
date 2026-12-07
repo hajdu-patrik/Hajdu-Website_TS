@@ -2,7 +2,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import { FileText, Mail, MapPin, ShieldCheck, Users } from "lucide-react";
 import type { ReactNode } from "react";
-import { Facebook, Github, Linkedin } from "@/components/icons/BrandIcons";
+import { Facebook, Github, Instagram, Linkedin } from "@/components/icons/BrandIcons";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { OpeningHoursList } from "@/components/OpeningHours";
 import { Button } from "@/components/ui/Button";
@@ -135,6 +135,15 @@ export function SiteFooter() {
               >
                 <Linkedin size={14} aria-hidden="true" />
                 LinkedIn
+              </a>
+              <a
+                href={siteAuthor.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-8 items-center gap-1.5 font-semibold transition-colors hover:text-brand"
+              >
+                <Instagram size={14} aria-hidden="true" />
+                Instagram
               </a>
             </span>
           </div>

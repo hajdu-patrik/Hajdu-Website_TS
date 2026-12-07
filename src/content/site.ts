@@ -71,6 +71,7 @@ export const siteAuthor = {
   name: "Hajdú Patrik",
   githubUrl: "https://github.com/hajdu-patrik",
   linkedinUrl: "https://www.linkedin.com/in/hajdu-patrik/",
+  instagramUrl: "https://www.instagram.com/hajdu.patrik_/",
 } as const;
 
 type NavItem = Readonly<{ label: string; href: string }>;
