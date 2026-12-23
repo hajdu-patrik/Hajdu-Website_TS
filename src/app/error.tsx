@@ -6,10 +6,11 @@ import { ErrorPageCard } from "@/components/errors/ErrorPageCard";
 
 type ErrorPageProps = Readonly<{
   error: Error & { digest?: string };
-  reset: () => void;
+  /** Fetches the failed segment again before re-rendering; `reset` would only re-render the same failed result. */
+  retry: () => void;
 }>;
 
-export default function RouteError({ error, reset }: ErrorPageProps) {
+export default function RouteError({ error, retry }: ErrorPageProps) {
   useEffect(() => {
     console.error("Unhandled route error:", error);
   }, [error]);
@@ -25,7 +26,7 @@ export default function RouteError({ error, reset }: ErrorPageProps) {
         description="Szerveroldali hiba történt az oldal betöltése közben. Kérlek próbáld újra egy pillanat múlva."
         hint={error.digest ? `Hibaazonosító: ${error.digest}` : "Ha a hiba tartósan fennáll, kérlek jelezd nekünk."}
         icon={OctagonAlert}
-        primaryAction={{ label: "Újrapróbálás", onClick: reset, icon: <RefreshCw size={18} /> }}
+        primaryAction={{ label: "Újrapróbálás", onClick: retry, icon: <RefreshCw size={18} /> }}
         secondaryAction={{ label: "Főoldal", href: "/", icon: <House size={18} /> }}
       />
     </>

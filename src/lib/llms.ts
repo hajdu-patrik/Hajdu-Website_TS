@@ -3,7 +3,7 @@ import { faqItems } from "@/content/faq";
 import { grant } from "@/content/grant";
 import { mainClients, suppliers } from "@/content/home";
 import { pages } from "@/content/pages";
-import { products } from "@/content/products";
+import { frostFreeSteps, productFaqs, products } from "@/content/products";
 import { company, managers, openingHours, siteUrl } from "@/content/site";
 import { absoluteUrl, companyDescription, services, siteName } from "@/lib/seo";
 
@@ -97,7 +97,7 @@ export function buildLlmsFullTxt(): string {
     "",
     `## Termékek (${absoluteUrl(pages.products.path)})`,
     "",
-    "Árat az oldal nem közöl; az ajánlatkérés e-mailben történik.",
+    `Árat az oldal nem közöl. Ajánlat az online űrlapon (${absoluteUrl(`${pages.contact.path}#ajanlatkeres`)}), telefonon vagy e-mailben kérhető.`,
     "",
     ...products.flatMap((product) => [
       `### ${product.title}`,
@@ -106,9 +106,20 @@ export function buildLlmsFullTxt(): string {
       "",
       ...product.features.map((feature) => `- ${feature}`),
       "",
+      "Műszaki és forgalmazási adatok:",
+      "",
+      ...product.specs.map((spec) => `- ${spec.label}: ${spec.value}`),
+      "",
       `Részletek: ${absoluteUrl(`${pages.products.path}#${product.id}`)}`,
       "",
     ]),
+    "### Hogyan marad fagymentes a csap télen is?",
+    "",
+    ...frostFreeSteps.map((item) => `${Number(item.step)}. ${item.title}: ${item.description}`),
+    "",
+    "### Gyakori kérdések a termékekről",
+    "",
+    ...productFaqs.flatMap((item) => [`#### ${item.question}`, "", item.answer, ""]),
     `## Pályázat (${absoluteUrl(pages.grants.path)})`,
     "",
     `- Projekt: ${grant.title}`,

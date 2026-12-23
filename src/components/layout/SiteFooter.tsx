@@ -69,7 +69,7 @@ export function SiteFooter() {
                 <p className="text-base font-black text-ink">{manager.name}</p>
                 <a href={`mailto:${manager.email}`} className={managerLink}>
                   {manager.email}
-                </a>
+                </a>{" "}
                 <a href={manager.phone.href} className={managerLink}>
                   {manager.phone.display}
                 </a>
@@ -81,13 +81,13 @@ export function SiteFooter() {
         <div className="mx-auto w-full max-w-sm space-y-5 text-center md:text-left">
           <ColumnTitle icon={<FileText size={14} />}>Cégadatok és jog</ColumnTitle>
           <dl className="mx-auto max-w-72 space-y-2 text-left text-sm text-ink-muted md:mx-0">
-            <div className="flex justify-between gap-3 border-b border-line pb-1.5">
+            <div className="flex flex-wrap justify-between gap-x-3 border-b border-line pb-1.5">
               <dt>Adószám:</dt>
-              <dd className="font-bold text-ink tabular-nums">{company.taxNumber}</dd>
+              <dd className="ml-auto font-bold whitespace-nowrap text-ink tabular-nums">{company.taxNumber}</dd>
             </div>
-            <div className="flex justify-between gap-3 border-b border-line pb-1.5">
+            <div className="flex flex-wrap justify-between gap-x-3 border-b border-line pb-1.5">
               <dt>Cégjegyzékszám:</dt>
-              <dd className="font-bold text-ink tabular-nums">{company.registrationNumber}</dd>
+              <dd className="ml-auto font-bold whitespace-nowrap text-ink tabular-nums">{company.registrationNumber}</dd>
             </div>
           </dl>
           <p className="mx-auto flex max-w-72 items-center gap-2 rounded-xl border border-line bg-canvas px-3 py-2 text-left text-sm font-bold text-ink-soft md:mx-0">

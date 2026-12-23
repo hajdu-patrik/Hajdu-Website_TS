@@ -84,8 +84,11 @@ type ContactItemProps = Readonly<{
   action?: ReactNode;
 }>;
 
-const contactCard = "card flex w-full items-center gap-3 px-4 py-3.5 sm:px-5 sm:py-4";
+// Tighter below `xs`, so a phone number still fits on one line beside the copy button.
+const contactCard = "card flex w-full items-center px-3 py-3.5 xs:px-4 sm:px-5 sm:py-4";
 const contactCardHover = "transition-colors duration-200 hover:border-brand/40";
+const contentGap = "gap-3 xs:gap-4";
+const actionGap = "gap-2 xs:gap-3";
 
 /** An icon, a small caps label and a value; full-width card with optional trailing action button. */
 export function ContactItem({ icon, label, value, href, action }: ContactItemProps) {
@@ -93,7 +96,8 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
     <>
       <IconBadge icon={icon} size="sm" />
       <span className="min-w-0 flex-1">
-        <span className="label-caps block">{label}</span>
+        {/* The space is not rendered between blocks; it keeps the two apart for crawlers that read the raw text. */}
+        <span className="label-caps block">{label}</span>{" "}
         <span className="mt-0.5 block text-sm font-bold break-words text-ink transition-colors group-hover:text-brand">
           {value}
         </span>
@@ -103,8 +107,8 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
 
   if (!href) {
     return (
-      <div className={contactCard}>
-        <div className="flex min-w-0 flex-1 items-center gap-4">{inner}</div>
+      <div className={clsx(contactCard, actionGap)}>
+        <div className={clsx("flex min-w-0 flex-1 items-center", contentGap)}>{inner}</div>
         {action ? <div className="shrink-0">{action}</div> : null}
       </div>
     );
@@ -112,15 +116,15 @@ export function ContactItem({ icon, label, value, href, action }: ContactItemPro
 
   if (!action) {
     return (
-      <a href={href} className={clsx(contactCard, contactCardHover, "group gap-4")}>
+      <a href={href} className={clsx(contactCard, contactCardHover, contentGap, "group")}>
         {inner}
       </a>
     );
   }
 
   return (
-    <div className={clsx(contactCard, contactCardHover)}>
-      <a href={href} className="group flex min-w-0 flex-1 items-center gap-4">
+    <div className={clsx(contactCard, contactCardHover, actionGap)}>
+      <a href={href} className={clsx("group flex min-w-0 flex-1 items-center", contentGap)}>
         {inner}
       </a>
       <div className="shrink-0">{action}</div>

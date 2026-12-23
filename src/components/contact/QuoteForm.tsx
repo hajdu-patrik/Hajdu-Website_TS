@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type SubmitEvent } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { Check, CheckCircle2, Copy, Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { quoteLimits } from "@/lib/quoteLimits";
 
 type TopicValue = "kozmu" | "fagymentes-kerti-csap" | "kezi-szivattyu" | "egyeb";
 
@@ -54,10 +55,20 @@ export function QuoteForm() {
   const [website, setWebsite] = useState("");
   const [result, setResult] = useState<SubmitResult>({ status: "idle" });
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const resultHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const topic = selectedTopic ?? urlTopic;
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  // On a phone the result can land outside the visible area: the confirmation above it, because it replaces the tall
+  // form, and the prepared e-mail below it. Focusing the heading makes screen readers announce it, and centring it
+  // also shows the buttons underneath.
+  useEffect(() => {
+    if (result.status !== "sent" && result.status !== "fallback") return;
+    resultHeadingRef.current?.focus({ preventScroll: true });
+    resultHeadingRef.current?.scrollIntoView({ block: "center" });
+  }, [result.status]);
+
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     setResult({ status: "submitting" });
 
@@ -133,14 +144,13 @@ export function QuoteForm() {
 
   if (result.status === "sent") {
     return (
-      <div
-        role="status"
-        className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-6 text-ink sm:p-8"
-      >
+      <div className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-6 text-ink sm:p-8">
         <div className="flex items-start gap-4">
           <CheckCircle2 size={28} className="shrink-0 text-emerald-700" aria-hidden="true" />
           <div className="space-y-3">
-            <h3 className="text-lg font-black text-ink sm:text-xl">Köszönjük, megkaptuk megkeresését!</h3>
+            <h3 ref={resultHeadingRef} tabIndex={-1} className="text-lg font-black text-ink outline-none sm:text-xl">
+              Köszönjük, megkaptuk megkeresését!
+            </h3>
             <p className="text-sm leading-relaxed text-ink-muted sm:text-[0.9375rem]">
               Ügyvezetőink hamarosan átnézik a részleteket, és a megadott elérhetőségen felveszik Önnel a kapcsolatot.
             </p>
@@ -154,7 +164,7 @@ export function QuoteForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5">
       {/* Honeypot field for bots */}
       <div className="sr-only" aria-hidden="true">
         <label htmlFor={`${formId}-website`}>Weboldal</label>
@@ -179,6 +189,8 @@ export function QuoteForm() {
             name="name"
             type="text"
             required
+            minLength={quoteLimits.name.min}
+            maxLength={quoteLimits.name.max}
             autoComplete="name"
             placeholder="Pl. Kovács János"
             value={name}
@@ -195,6 +207,7 @@ export function QuoteForm() {
             id={`${formId}-org`}
             name="organization"
             type="text"
+            maxLength={quoteLimits.organization.max}
             autoComplete="organization"
             placeholder="Cégnév vagy magánszemély"
             value={organization}
@@ -214,6 +227,7 @@ export function QuoteForm() {
             name="email"
             type="email"
             required
+            maxLength={quoteLimits.email.max}
             autoComplete="email"
             placeholder="nev@pelda.hu"
             value={email}
@@ -230,6 +244,7 @@ export function QuoteForm() {
             id={`${formId}-phone`}
             name="phone"
             type="tel"
+            maxLength={quoteLimits.phone.max}
             autoComplete="tel"
             placeholder="Pl. +36 20 123 4567"
             value={phone}
@@ -267,6 +282,7 @@ export function QuoteForm() {
             id={`${formId}-details`}
             name="details"
             type="text"
+            maxLength={quoteLimits.details.max}
             placeholder="Pl. Budapest III. ker., 2 db"
             value={details}
             onChange={(event) => setDetails(event.target.value)}
@@ -284,6 +300,8 @@ export function QuoteForm() {
           name="message"
           rows={4}
           required
+          minLength={quoteLimits.message.min}
+          maxLength={quoteLimits.message.max}
           placeholder="Írja le röviden, miben segíthetünk (pl. kívánt beépítési mélység, munkaterület, határidő)..."
           value={message}
           onChange={(event) => setMessage(event.target.value)}
@@ -315,9 +333,11 @@ export function QuoteForm() {
       ) : null}
 
       {result.status === "fallback" ? (
-        <div role="status" className="card space-y-4 border-brand/25 p-5">
+        <div className="card space-y-4 border-brand/25 p-5">
           <div>
-            <p className="eyebrow">Előkészített ajánlatkérés</p>
+            <h3 ref={resultHeadingRef} tabIndex={-1} className="eyebrow outline-none">
+              Előkészített ajánlatkérés
+            </h3>
             <p className="mt-1 text-sm leading-relaxed text-ink-muted">
               Az üzenetét összekészítettük a következő címre:{" "}
               <span className="font-bold text-ink">{result.recipient}</span>. Nyissa meg egy kattintással a

@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/ui/Heading";
 import { accentAt } from "@/components/ui/accents";
 import { faqItems } from "@/content/faq";
 import { pages } from "@/content/pages";
-import { createPageJsonLd, createPageMetadata, siteName } from "@/lib/seo";
+import { createFaqEntities, createPageJsonLd, createPageMetadata, siteName } from "@/lib/seo";
 
 const { title, description, path } = pages.faq;
 
@@ -24,14 +24,7 @@ const jsonLd = createPageJsonLd({
   name: `${title} | ${siteName}`,
   description,
   breadcrumb: "Gyakori kérdések",
-  page: {
-    mainEntity: faqItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      inLanguage: "hu-HU",
-      acceptedAnswer: { "@type": "Answer", text: item.answer, inLanguage: "hu-HU" },
-    })),
-  },
+  page: { mainEntity: createFaqEntities(faqItems) },
 });
 
 export default function GyakoriKerdesekPage() {

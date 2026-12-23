@@ -112,7 +112,7 @@ export function PhotoGrid({ photos, layout }: PhotoGridProps) {
             <button
               type="button"
               onClick={() => openAt(index)}
-              aria-label={`Kép nagyítása: ${photo.title ?? photo.alt}`}
+              aria-label={`Kép nagyítása: ${photo.category ? `${photo.category}, ` : ""}${photo.title ?? photo.alt}`}
               className="relative block size-full cursor-zoom-in overflow-hidden text-left focus-visible:outline-offset-[-3px]"
             >
               <Image
@@ -134,7 +134,7 @@ export function PhotoGrid({ photos, layout }: PhotoGridProps) {
                     <span className="text-[11px] font-bold tracking-label text-white/75 uppercase">
                       {photo.category}
                     </span>
-                  ) : null}
+                  ) : null}{" "}
                   <span className="mt-0.5 text-sm leading-snug font-bold text-white">{photo.title}</span>
                 </span>
               ) : null}

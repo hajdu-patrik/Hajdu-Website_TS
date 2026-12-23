@@ -70,7 +70,7 @@ export default function ImpresszumPage() {
 
       <div className="space-y-10 sm:space-y-12">
         <Panel aria-labelledby="operator-title">
-          <div className="mb-6 flex items-center gap-3">
+          <div className="mb-6 flex flex-col items-start gap-3 xs:flex-row xs:items-center">
             <IconBadge icon={Building2} size="sm" />
             <SectionHeading id="operator-title" size="sm" title="Szolgáltató (üzemeltető) adatai" />
           </div>
@@ -78,7 +78,7 @@ export default function ImpresszumPage() {
         </Panel>
 
         <Panel aria-labelledby="hosting-title">
-          <div className="mb-6 flex items-center gap-3">
+          <div className="mb-6 flex flex-col items-start gap-3 xs:flex-row xs:items-center">
             <IconBadge icon={Server} accent="cyan" size="sm" />
             <SectionHeading id="hosting-title" size="sm" title="Tárhelyszolgáltató adatai" />
           </div>

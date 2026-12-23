@@ -34,6 +34,7 @@ export default function config(phase: string): NextConfig {
     allowedDevOrigins: ["192.168.56.1", "localhost:3000"],
     poweredByHeader: false,
     agentRules: false,
+    experimental: { agentUpgrade: false },
     images: {
       formats: ["image/avif", "image/webp"],
       minimumCacheTTL: 2_678_400,
@@ -51,7 +52,7 @@ export default function config(phase: string): NextConfig {
             { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
             {
               key: "Permissions-Policy",
-              value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+              value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
             },
           ],
         },
@@ -69,7 +70,16 @@ export default function config(phase: string): NextConfig {
       ];
     },
     async redirects() {
-      return [{ source: "/Og-image.webp", destination: "/og/hajdu-kozmu.jpg", permanent: true }];
+      return [
+        {
+          // One canonical host: www would otherwise serve a full duplicate of the site.
+          source: "/:path*",
+          has: [{ type: "host", value: "www.hajdu.hu" }],
+          destination: "https://hajdu.hu/:path*",
+          permanent: true,
+        },
+        { source: "/Og-image.webp", destination: "/og/hajdu-kozmu.jpg", permanent: true },
+      ];
     },
   };
 }

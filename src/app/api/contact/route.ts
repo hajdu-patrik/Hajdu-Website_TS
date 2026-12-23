@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { company, quoteEmail } from "@/content/site";
+import { quoteLimits } from "@/lib/quoteLimits";
 
 const ALLOWED_TOPICS = {
   kozmu: "Közműépítés, kivitelezés vagy hibajavítás",
@@ -30,13 +31,18 @@ const submissionsByIp = new Map<string, number[]>();
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
-  const recent = (submissionsByIp.get(ip) ?? []).filter((timestamp) => now - timestamp < RATE_WINDOW_MS);
-  if (recent.length >= RATE_LIMIT) {
-    submissionsByIp.set(ip, recent);
-    return true;
+
+  // Forget expired timestamps of every address, so the map does not grow for as long as the instance lives.
+  for (const [address, timestamps] of submissionsByIp) {
+    const recent = timestamps.filter((timestamp) => now - timestamp < RATE_WINDOW_MS);
+    if (recent.length > 0) submissionsByIp.set(address, recent);
+    else submissionsByIp.delete(address);
   }
-  recent.push(now);
-  submissionsByIp.set(ip, recent);
+
+  const recent = submissionsByIp.get(ip) ?? [];
+  if (recent.length >= RATE_LIMIT) return true;
+
+  submissionsByIp.set(ip, [...recent, now]);
   return false;
 }
 
@@ -59,47 +65,38 @@ function isTopicKey(value: string): value is TopicKey {
 }
 
 export async function POST(request: Request) {
-  let payload: ContactPayload;
+  const body: unknown = await request.json().catch(() => null);
 
-  try {
-    payload = (await request.json()) as ContactPayload;
-  } catch {
+  if (typeof body !== "object" || body === null) {
     return NextResponse.json({ ok: false, error: "Érvénytelen kérésformátum." }, { status: 400 });
   }
+
+  const payload: ContactPayload = body;
 
   // Honeypot trap: silently accept bot submissions without sending mail.
   if (cleanString(payload.website, 100).length > 0) {
     return NextResponse.json({ ok: true, mode: "sent" });
   }
 
-  const forwardedFor = request.headers.get("x-forwarded-for") ?? "";
-  const clientIp = forwardedFor.split(",")[0]?.trim() || "unknown";
-  if (isRateLimited(clientIp)) {
-    return NextResponse.json(
-      { ok: false, error: "Túl sok megkeresés rövid időn belül. Kérjük, próbálja meg pár perc múlva, vagy hívjon minket telefonon." },
-      { status: 429 },
-    );
-  }
-
-  const name = cleanString(payload.name, 100);
-  const organization = cleanString(payload.organization, 120);
-  const email = cleanString(payload.email, 160);
-  const phone = cleanString(payload.phone, 40);
+  const name = cleanString(payload.name, quoteLimits.name.max);
+  const organization = cleanString(payload.organization, quoteLimits.organization.max);
+  const email = cleanString(payload.email, quoteLimits.email.max);
+  const phone = cleanString(payload.phone, quoteLimits.phone.max);
   const rawTopic = cleanString(payload.topic, 40);
   const topic: TopicKey = isTopicKey(rawTopic) ? rawTopic : "kozmu";
-  const details = cleanString(payload.details, 160);
-  const message = cleanString(payload.message, 3000);
+  const details = cleanString(payload.details, quoteLimits.details.max);
+  const message = cleanString(payload.message, quoteLimits.message.max);
   const consent = payload.consent === true;
 
-  if (name.length < 2) {
+  if (name.length < quoteLimits.name.min) {
     return NextResponse.json({ ok: false, error: "Kérjük, adja meg a nevét." }, { status: 400 });
   }
   if (!EMAIL_PATTERN.test(email)) {
     return NextResponse.json({ ok: false, error: "Kérjük, adjon meg egy érvényes e-mail-címet." }, { status: 400 });
   }
-  if (message.length < 10) {
+  if (message.length < quoteLimits.message.min) {
     return NextResponse.json(
-      { ok: false, error: "Kérjük, írjon legalább 10 karakteres leírást a kéréséről." },
+      { ok: false, error: `Kérjük, írjon legalább ${quoteLimits.message.min} karakteres leírást a kéréséről.` },
       { status: 400 },
     );
   }
@@ -107,6 +104,16 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, error: "Az ajánlatkérés elküldéséhez el kell fogadnia az adatkezelési tájékoztatót." },
       { status: 400 },
+    );
+  }
+
+  // Counted only once the request is valid, so correcting a mistake in the form cannot lock a visitor out.
+  const forwardedFor = request.headers.get("x-forwarded-for") ?? "";
+  const clientIp = forwardedFor.split(",")[0]?.trim() || "unknown";
+  if (isRateLimited(clientIp)) {
+    return NextResponse.json(
+      { ok: false, error: "Túl sok megkeresés rövid időn belül. Kérjük, próbálja meg pár perc múlva, vagy hívjon minket telefonon." },
+      { status: 429 },
     );
   }
 

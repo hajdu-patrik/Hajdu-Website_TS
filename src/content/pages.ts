@@ -33,7 +33,7 @@ export const pages = {
   },
   products: {
     path: "/termekek",
-    updatedAt: "2026-12-06",
+    updatedAt: "2026-12-23",
     title: "Fagymentes kerti csap és kézi szivattyú",
     description:
       "Amerikai Clayton Mark fagymentes kerti csap kizárólagos hazai forgalmazótól és masszív kézi szivattyú egész éves kültéri vízvételhez. Kérjen gyors ajánlatot!",

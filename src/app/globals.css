@@ -1,7 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* The small Hungarian subset comes first, so ő and ű never pull in the large latin-ext file (see fonts.ts). */
+  --font-sans: var(--font-inter-hungarian), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* 360 px: below it (small phones, 320 px) a few dense rows need tighter spacing. */
+  --breakpoint-xs: 22.5rem;
 
   --color-brand: #0001f9;
   --color-brand-hover: #0505e0;
@@ -119,9 +123,11 @@
     @apply font-bold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand;
   }
 
-  /* Text inputs, selects and textareas. */
+  /* Text inputs, selects and textareas. The focus outline sits on the border, so it reads as one 2 px brand frame.
+     iOS zooms the page when a focused field has text under 16 px, so touch devices get the larger size; the
+     placeholder keeps the small one, which fits a 320 px screen. */
   .field {
-    @apply mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium text-ink shadow-xs transition-colors placeholder:text-slate-400 focus:border-brand focus:outline-none;
+    @apply mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium text-ink shadow-xs transition-colors placeholder:text-sm placeholder:text-ink-subtle focus:border-brand focus:-outline-offset-1 pointer-coarse:text-base;
   }
 
   /* The featured (first) product stays highlighted until another card is hovered or focused.
@@ -144,8 +150,6 @@
       @apply border-brand shadow-lg;
     }
   }
-
-
 }
 
 @keyframes marquee-scroll {

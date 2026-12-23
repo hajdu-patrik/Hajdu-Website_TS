@@ -43,8 +43,10 @@ export default function AdatkezelesPage() {
             </p>
             <p>
               <strong className="text-ink">Székhely:</strong> {company.address.full} ·{" "}
-              <strong className="text-ink">Cégjegyzékszám:</strong> {company.registrationNumber} ·{" "}
-              <strong className="text-ink">Adószám:</strong> {company.taxNumber}
+              <strong className="text-ink">Cégjegyzékszám:</strong>{" "}
+              <span className="whitespace-nowrap">{company.registrationNumber}</span> ·{" "}
+              <strong className="text-ink">Adószám:</strong>{" "}
+              <span className="whitespace-nowrap">{company.taxNumber}</span>
             </p>
             <p>
               <strong className="text-ink">Elérhetőség:</strong>{" "}
@@ -52,7 +54,7 @@ export default function AdatkezelesPage() {
                 {company.email}
               </a>
               ,{" "}
-              <a href={company.phone.href} className="link-inline">
+              <a href={company.phone.href} className="link-inline whitespace-nowrap">
                 {company.phone.display}
               </a>
             </p>

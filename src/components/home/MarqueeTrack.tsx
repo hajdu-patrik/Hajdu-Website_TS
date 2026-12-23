@@ -53,7 +53,7 @@ export function MarqueeTrack({ companies, duration }: MarqueeTrackProps) {
                   aria-hidden={isDuplicate ? true : undefined}
                   className="inline-flex min-h-11 items-center text-lg font-black tracking-tighter text-ink-subtle uppercase transition-colors duration-200 hover:text-brand sm:text-xl md:text-3xl"
                 >
-                  {company.name}
+                  {`${company.name} `}
                 </a>
               );
             })}

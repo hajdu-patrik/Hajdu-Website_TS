@@ -237,6 +237,16 @@ export const siteJsonLd = {
   ],
 };
 
+/** schema.org questions for question-and-answer pairs that are visible on the page. */
+export function createFaqEntities(items: ReadonlyArray<Readonly<{ question: string; answer: string }>>) {
+  return items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    inLanguage: "hu-HU",
+    acceptedAnswer: { "@type": "Answer", text: item.answer, inLanguage: "hu-HU" },
+  }));
+}
+
 type PageJsonLdOptions = Readonly<{
   type?: "WebPage" | "AboutPage" | "CollectionPage" | "ContactPage" | "FAQPage";
   path: string;

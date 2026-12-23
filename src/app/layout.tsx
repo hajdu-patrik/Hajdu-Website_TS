@@ -5,14 +5,14 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteJsonLd } from "@/lib/seo";
-import { inter } from "./fonts";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export { rootMetadata as metadata, rootViewport as viewport } from "@/lib/seo";
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="hu" className={inter.variable} data-scroll-behavior="smooth">
+    <html lang="hu" className={fontVariables} data-scroll-behavior="smooth">
       <body id="top" className="flex min-h-screen flex-col">
         <JsonLd data={siteJsonLd} />
         <a

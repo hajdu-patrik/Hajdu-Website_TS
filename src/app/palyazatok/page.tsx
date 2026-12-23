@@ -125,7 +125,7 @@ export default function PalyazatokPage() {
 
           <div className="flex flex-col justify-between gap-4 border-t border-line pt-8 text-sm text-ink-subtle tabular-nums sm:flex-row">
             <p>
-              Azonosító: <span className="font-bold break-all text-brand">{grant.identifier}</span>
+              Azonosító: <span className="font-bold whitespace-nowrap text-brand">{grant.identifier}</span>
             </p>
             <p>
               Befejezés: <time dateTime={grant.completedIso} className="font-bold text-ink-soft">

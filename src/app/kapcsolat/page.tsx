@@ -97,16 +97,15 @@ export default function KapcsolatPage() {
           </address>
 
           <div className="card mt-6 p-5">
-            <div className="flex items-start gap-1">
-              <h3 className="label-caps flex items-center gap-2">
+            {/* The heading's top margin puts the chip beside it like a superscript, or below it when both do not fit. */}
+            <div className="-mt-1.5 flex flex-wrap items-start gap-x-1 gap-y-1.5">
+              <h3 className="label-caps mt-1.5 flex items-center gap-2">
                 <Clock3 size={14} className="text-brand" aria-hidden="true" />
                 Nyitvatartás
               </h3>
-              <span className="-translate-y-3">
-                <OpeningStatusBadge />
-              </span>
+              <OpeningStatusBadge />
             </div>
-            <OpeningHoursList className="mt-4" />
+            <OpeningHoursList className="mt-6" />
           </div>
         </Panel>
 
@@ -134,7 +133,7 @@ export default function KapcsolatPage() {
               <address className="mt-3 flex flex-col items-start gap-1 not-italic">
                 <a href={`mailto:${manager.email}`} className={contactLink}>
                   {manager.email}
-                </a>
+                </a>{" "}
                 <a href={manager.phone.href} className={contactLink}>
                   {manager.phone.display}
                 </a>

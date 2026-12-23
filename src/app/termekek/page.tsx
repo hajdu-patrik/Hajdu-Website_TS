@@ -8,7 +8,7 @@ import { PageHeader, SectionHeading } from "@/components/ui/Heading";
 import { accentAt } from "@/components/ui/accents";
 import { pages } from "@/content/pages";
 import { frostFreeSteps, productFaqs, products } from "@/content/products";
-import { absoluteUrl, createPageJsonLd, createPageMetadata, ogImages, siteName } from "@/lib/seo";
+import { absoluteUrl, createFaqEntities, createPageJsonLd, createPageMetadata, ogImages, siteName } from "@/lib/seo";
 
 const { title, description, path } = pages.products;
 
@@ -55,8 +55,8 @@ const jsonLd = createPageJsonLd({
       description: product.description,
       image: absoluteUrl(product.image),
       url: `${absoluteUrl(path)}#${product.id}`,
-      inLanguage: "hu-HU",
     })),
+    { "@type": "FAQPage", "@id": `${absoluteUrl(path)}#faq`, mainEntity: createFaqEntities(productFaqs) },
   ],
 });
 
