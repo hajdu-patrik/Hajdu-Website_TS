@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import clsx from "clsx";
+import { isHungarianHoliday } from "@/lib/holidays";
 
 type Status = Readonly<{
   isOpen: boolean;
@@ -21,6 +22,9 @@ const DAY_INDEX: Record<string, number> = {
 function computeBudapestStatus(now: Date): Status {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Europe/Budapest",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
     weekday: "short",
     hour: "2-digit",
     minute: "2-digit",
@@ -28,8 +32,13 @@ function computeBudapestStatus(now: Date): Status {
   }).formatToParts(now);
 
   const weekday = parts.find((p) => p.type === "weekday")?.value ?? "Mon";
-  const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "0");
-  const minute = Number(parts.find((p) => p.type === "minute")?.value ?? "0");
+  const numberOf = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find((p) => p.type === type)?.value ?? "0");
+  const hour = numberOf("hour");
+  const minute = numberOf("minute");
+
+  if (isHungarianHoliday(numberOf("year"), numberOf("month"), numberOf("day"))) {
+    return { isOpen: false, label: "Ünnepnap, zárva" };
+  }
 
   const day = DAY_INDEX[weekday] ?? 0;
   const minutesOfDay = hour * 60 + minute;
